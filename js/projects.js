@@ -3,145 +3,137 @@
  *  PROJECT LIST: this is the only file you need to edit.
  * ============================================================
  *
- *  Projects show on the home page in the order listed here.
- *  Put the best work first and give it a big size.
+ *  The home page fits every project on one screen. Each time the
+ *  page loads, the boxes are placed and sized at random, following
+ *  the "tier" of each project:
  *
- *  size: how big the tile is on the home page
- *    "feature"  biggest (use for your 1–2 best projects)
- *    "large"    big
- *    "tall"     narrow and tall (good for vertical images)
- *    "wide"     wide and short (good for horizontal images)
- *    "small"    smallest
+ *    tier: 1   biggest boxes   (the two best projects)
+ *    tier: 2   next biggest    (two projects)
+ *    tier: 3   smaller boxes   (all the others, sizes vary)
+ *
+ *  The layout is built for exactly 2 tier-1, 2 tier-2 and 4 tier-3
+ *  projects (8 in total).
  *
  *  slug:   short unique id used in the link, lowercase-with-dashes
- *  cover:  image shown on the home page tile
+ *  cover:  image shown in the home page box (cropped to fill it, centered)
  *  images: images shown on the project page, top to bottom
+ *  location, year, type, description: shown on the project page;
+ *          leave as "" to hide
  *
- *  Put real images in images/projects/ and use paths like
- *  "images/projects/desert-house-1.jpg".
- *  Images can be in full color: the site shows them in black and white
- *  and fades them to color on hover.
+ *  Put images in images/projects/. Images can be in full color: the
+ *  site shows them in black and white and fades them to color on hover.
  */
 window.PROJECTS = [
   {
-    slug: "project-one",
-    title: "Project One",
-    location: "City, State",
-    year: "2025",
-    type: "Project Type",
-    size: "feature",
-    cover: "images/placeholders/project-01-1.svg",
-    images: [
-      "images/placeholders/project-01-1.svg",
-      "images/placeholders/project-01-2.svg",
-      "images/placeholders/project-01-3.svg"
-    ],
-    description:
-      "Short description of the project: the brief, the site, the design idea, and your role. Two to four sentences is plenty."
-  },
-  {
-    slug: "project-two",
-    title: "Project Two",
-    location: "City, State",
-    year: "2024",
-    type: "Project Type",
-    size: "tall",
-    cover: "images/placeholders/project-02-1.svg",
-    images: [
-      "images/placeholders/project-02-1.svg",
-      "images/placeholders/project-02-2.svg",
-      "images/placeholders/project-02-3.svg"
-    ],
-    description: "Short description of the project."
-  },
-  {
-    slug: "project-three",
-    title: "Project Three",
-    location: "City, State",
-    year: "2024",
-    type: "Project Type",
-    size: "large",
-    cover: "images/placeholders/project-03-1.svg",
-    images: [
-      "images/placeholders/project-03-1.svg",
-      "images/placeholders/project-03-2.svg",
-      "images/placeholders/project-03-3.svg"
-    ],
-    description: "Short description of the project."
-  },
-  {
-    slug: "project-four",
-    title: "Project Four",
-    location: "City, State",
-    year: "2023",
-    type: "Project Type",
-    size: "small",
-    cover: "images/placeholders/project-04-1.svg",
-    images: [
-      "images/placeholders/project-04-1.svg",
-      "images/placeholders/project-04-2.svg",
-      "images/placeholders/project-04-3.svg"
-    ],
-    description: "Short description of the project."
-  },
-  {
-    slug: "project-five",
-    title: "Project Five",
-    location: "City, State",
-    year: "2023",
-    type: "Project Type",
-    size: "large",
+    slug: "miralina-resort",
+    title: "Miralina Resort",
+    tier: 1,
+    location: "",
+    year: "",
+    type: "",
     cover: "images/placeholders/project-05-1.svg",
     images: [
       "images/placeholders/project-05-1.svg",
       "images/placeholders/project-05-2.svg",
       "images/placeholders/project-05-3.svg"
     ],
-    description: "Short description of the project."
+    description: ""
   },
   {
-    slug: "project-six",
-    title: "Project Six",
-    location: "City, State",
-    year: "2022",
-    type: "Project Type",
-    size: "tall",
+    slug: "arcadia-32",
+    title: "Arcadia 32",
+    tier: 1,
+    location: "",
+    year: "",
+    type: "",
+    cover: "images/projects/arcadia-32.jpg",
+    images: [
+      "images/projects/arcadia-32.jpg"
+    ],
+    description: ""
+  },
+  {
+    slug: "sunlit-crest-residence",
+    title: "Sunlit Crest Residence",
+    tier: 2,
+    location: "",
+    year: "",
+    type: "",
+    cover: "images/placeholders/project-01-1.svg",
+    images: [
+      "images/placeholders/project-01-1.svg",
+      "images/placeholders/project-01-2.svg",
+      "images/placeholders/project-01-3.svg"
+    ],
+    description: ""
+  },
+  {
+    slug: "apache-apartments",
+    title: "Apache Apartments",
+    tier: 2,
+    location: "",
+    year: "",
+    type: "",
+    cover: "images/projects/apache-apartments.jpg",
+    images: [
+      "images/projects/apache-apartments.jpg"
+    ],
+    description: ""
+  },
+  {
+    slug: "wingspan",
+    title: "Wingspan",
+    tier: 3,
+    location: "",
+    year: "",
+    type: "",
+    cover: "images/projects/wingspan.jpg",
+    images: [
+      "images/projects/wingspan.jpg"
+    ],
+    description: ""
+  },
+  {
+    slug: "twenty-four-twenty-apartments",
+    title: "Twenty Four Twenty Apartments",
+    tier: 3,
+    location: "",
+    year: "",
+    type: "",
+    cover: "images/projects/twenty-four-twenty-apartments.jpg",
+    images: [
+      "images/projects/twenty-four-twenty-apartments.jpg"
+    ],
+    description: ""
+  },
+  {
+    slug: "hideaway-residence",
+    title: "Hideaway Residence",
+    tier: 3,
+    location: "",
+    year: "",
+    type: "",
+    cover: "images/placeholders/project-02-1.svg",
+    images: [
+      "images/placeholders/project-02-1.svg",
+      "images/placeholders/project-02-2.svg",
+      "images/placeholders/project-02-3.svg"
+    ],
+    description: ""
+  },
+  {
+    slug: "silverleaf-residence",
+    title: "Silverleaf Residence",
+    tier: 3,
+    location: "",
+    year: "",
+    type: "",
     cover: "images/placeholders/project-06-1.svg",
     images: [
       "images/placeholders/project-06-1.svg",
       "images/placeholders/project-06-2.svg",
       "images/placeholders/project-06-3.svg"
     ],
-    description: "Short description of the project."
-  },
-  {
-    slug: "project-seven",
-    title: "Project Seven",
-    location: "City, State",
-    year: "2022",
-    type: "Project Type",
-    size: "wide",
-    cover: "images/placeholders/project-07-1.svg",
-    images: [
-      "images/placeholders/project-07-1.svg",
-      "images/placeholders/project-07-2.svg",
-      "images/placeholders/project-07-3.svg"
-    ],
-    description: "Short description of the project."
-  },
-  {
-    slug: "project-eight",
-    title: "Project Eight",
-    location: "City, State",
-    year: "2021",
-    type: "Project Type",
-    size: "small",
-    cover: "images/placeholders/project-08-1.svg",
-    images: [
-      "images/placeholders/project-08-1.svg",
-      "images/placeholders/project-08-2.svg",
-      "images/placeholders/project-08-3.svg"
-    ],
-    description: "Short description of the project."
+    description: ""
   }
 ];

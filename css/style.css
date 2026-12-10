@@ -1,20 +1,18 @@
 /* ============================================================
    Israel J. Lozoya: portfolio styles
-   Mobile first: phone styles are the base and wider screens
-   are layered on with min-width media queries.
    ============================================================ */
 
 :root {
   --black: #111;
   --gray: #6b6b6b;
-  --line: #e4e4e4;
   --white: #fff;
-  --pad: 16px;          /* page side padding */
-  --gap: 16px;          /* space between tiles */
-  --row: 48px;          /* grid row height */
-  --max: 1400px;
+  --pad: 12px;          /* page side padding */
+  --gap: 6px;           /* space between boxes */
+  --radius: 6px;        /* box corners */
+  --max: 1600px;
   --ease: cubic-bezier(.2, .7, .2, 1);
-  --font: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  /* Optima on Mac/iPhone; the closest look-alikes elsewhere. */
+  --font: Optima, "Optima nova", "URW Classico", Candara, "Segoe UI", sans-serif;
 }
 
 *,
@@ -58,132 +56,183 @@ main,
 }
 
 .site-header {
-  padding-top: clamp(32px, 7vw, 80px);
-  padding-bottom: clamp(24px, 5vw, 56px);
+  padding-top: clamp(12px, 2.4vh, 28px);
+  padding-bottom: clamp(10px, 2vh, 22px);
+  text-align: center;
 }
 
 .name {
   margin: 0;
-  font-size: clamp(1.5rem, 7vw, 3.4rem);
-  font-weight: 800;
-  line-height: 1.05;
-  letter-spacing: .06em;
+  font-size: clamp(1rem, 3.2vw, 2rem);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: .08em;
   text-transform: uppercase;
 }
 
 .name a { text-decoration: none; }
+.name b { font-weight: 700; }
+.name b,
+.name .subtitle { white-space: nowrap; }
+
+.sep {
+  margin: 0 .7em;
+  color: #bdbdbd;
+  font-weight: 400;
+}
 
 .contact {
-  margin: .5rem 0 0;
+  margin: .2rem 0 0;
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  font-size: .95rem;
-  letter-spacing: .04em;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  font-size: clamp(.66rem, 2.9vw, .95rem);
+  letter-spacing: .03em;
   color: var(--gray);
 }
 
+.contact .sep { margin: 0 .6em; }
+
 .contact-item {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;            /* comfortable tap target on phones */
+  padding: 2px 0;
   text-decoration: none;
 }
 
 a.contact-item:hover,
 a.contact-item:focus-visible { color: var(--black); text-decoration: underline; }
 
-.sep { display: none; }
-
-/* ---------- Project grid ---------- */
-
-.grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  grid-auto-rows: var(--row);
-  grid-auto-flow: row dense;
-  gap: var(--gap);
+/* Narrow phones: put "Architectural Portfolio" on its own line. */
+@media (max-width: 559px) {
+  .name .sep { display: none; }
+  .name { font-size: clamp(1rem, 5.4vw, 1.5rem); }
+  .name .subtitle { display: block; font-size: .72em; }
+  .contact .sep { margin: 0 .45em; }
 }
 
-/* Phone: one column, so tile size shows only in height. */
-.tile--feature { grid-row: span 8; }
-.tile--large   { grid-row: span 6; }
-.tile--tall    { grid-row: span 6; }
-.tile--wide    { grid-row: span 4; }
-.tile--small   { grid-row: span 4; }
+/* ---------- Home page: everything fits on one screen ---------- */
+
+.home {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+}
+
+.home main {
+  flex: 1;
+  min-height: 320px;   /* very short screens scroll a little instead of squashing */
+  padding-bottom: var(--pad);
+  display: flex;
+}
+
+.grid {
+  flex: 1;
+  display: grid;
+  gap: var(--gap);
+  min-width: 0;
+}
+
+/* Fallback if the projects can't be fitted: a plain even grid. */
+.grid--simple {
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  grid-auto-rows: 1fr;
+}
 
 .tile {
   position: relative;
   display: flex;
-  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: #e9e9e9;
   text-decoration: none;
-  background: var(--white);
+  container-type: size;           /* lets the title size itself to the box */
   transition: transform .45s var(--ease), box-shadow .45s var(--ease);
   -webkit-tap-highlight-color: transparent;
 }
 
-.tile-image {
-  flex: 1;
-  min-height: 0;
-  overflow: hidden;
-  background: #f2f2f2;
+/* Image fills the whole box, centered, cropped as needed. */
+.tile img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: grayscale(100%);
+  transition: filter .5s var(--ease);
 }
 
-.tile-image img,
+/* Dark veil that fades in on hover so the white title reads. */
+.tile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, .38);
+  opacity: 0;
+  transition: opacity .45s var(--ease);
+}
+
+.tile-title {
+  position: relative;
+  z-index: 1;
+  padding: 0 8%;
+  color: var(--white);
+  text-align: center;
+  font-size: clamp(.62rem, 10cqmin, 2.6rem);   /* scales with the box */
+  line-height: 1.2;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, .35);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity .45s var(--ease), transform .45s var(--ease);
+}
+
+.tile:hover img,
+.tile:focus-visible img { filter: grayscale(0); }
+
+.tile:hover::after,
+.tile:focus-visible::after,
+.tile:hover .tile-title,
+.tile:focus-visible .tile-title { opacity: 1; transform: none; }
+
+.tile:focus-visible {
+  outline: 2px solid var(--black);
+  outline-offset: 3px;
+}
+
+/* Mouse / trackpad: grow slightly on hover. */
+@media (hover: hover) and (pointer: fine) {
+  .tile:hover,
+  .tile:focus-visible {
+    transform: scale(1.025);
+    z-index: 2;
+    box-shadow: 0 14px 32px rgba(0, 0, 0, .18);
+  }
+}
+
+/* Touch screens have no hover, so show the titles all the time. */
+@media (hover: none) {
+  .tile::after { opacity: 1; background: rgba(0, 0, 0, .28); }
+  .tile .tile-title { opacity: 1; transform: none; }
+  .tile:active img { filter: grayscale(0); }
+}
+
+/* ---------- Project page ---------- */
+
 .project-figure img {
   filter: grayscale(100%);
   transition: filter .5s var(--ease);
 }
 
-.tile-image img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.tile-caption {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 12px;
-  padding-top: 8px;
-  font-size: .78rem;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-
-.tile-title {
-  font-weight: 700;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.tile-meta { color: var(--gray); }
-
-.tile:focus-visible {
-  outline: 2px solid var(--black);
-  outline-offset: 4px;
-}
-
-/* Color on keyboard focus (any device) and while a finger is down (touch). */
-.tile:focus-visible img,
-.tile:active img { filter: grayscale(0); }
-
-/* Mouse / trackpad: grow slightly and fade to color on hover. */
 @media (hover: hover) and (pointer: fine) {
-  .tile:hover,
-  .tile:focus-visible {
-    transform: scale(1.03);
-    z-index: 2;
-    box-shadow: 0 18px 40px rgba(0, 0, 0, .16);
-  }
-  .tile:hover img,
   .project-figure:hover img { filter: grayscale(0); }
 }
-
-/* ---------- Project page ---------- */
 
 .back {
   display: inline-flex;
@@ -208,8 +257,8 @@ a.contact-item:focus-visible { color: var(--black); text-decoration: underline; 
 .project-title {
   margin: 0;
   font-size: clamp(1.4rem, 5vw, 2.2rem);
-  font-weight: 800;
-  letter-spacing: .04em;
+  font-weight: 700;
+  letter-spacing: .06em;
   text-transform: uppercase;
   line-height: 1.15;
 }
@@ -226,10 +275,7 @@ a.contact-item:focus-visible { color: var(--black); text-decoration: underline; 
 
 .project-gallery {
   display: grid;
-  gap: var(--gap);
-  /* Full screen width on phones. */
-  margin-left: calc(-1 * var(--pad));
-  margin-right: calc(-1 * var(--pad));
+  gap: 16px;
 }
 
 .project-figure { margin: 0; }
@@ -237,11 +283,12 @@ a.contact-item:focus-visible { color: var(--black); text-decoration: underline; 
 .project-figure img {
   width: 100%;
   height: auto;
+  border-radius: var(--radius);
 }
 
 .notice { color: var(--gray); }
 
-/* ---------- Footer ---------- */
+/* ---------- Footer (project page) ---------- */
 
 .site-footer {
   padding-top: 64px;
@@ -252,49 +299,15 @@ a.contact-item:focus-visible { color: var(--black); text-decoration: underline; 
   color: var(--gray);
 }
 
-/* ---------- Tablet: 600px and up ---------- */
+/* ---------- Wider screens ---------- */
 
 @media (min-width: 600px) {
-  :root {
-    --pad: 32px;
-    --gap: 24px;
-    --row: 120px;
-  }
-
-  .contact {
-    flex-direction: row;
-    flex-wrap: wrap;
-    align-items: center;
-  }
-
-  .sep {
-    display: inline;
-    margin: 0 .9em;
-    color: #bdbdbd;
-  }
-
-  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-
-  .tile--feature { grid-column: span 2; grid-row: span 4; }
-  .tile--large   { grid-column: span 2; grid-row: span 3; }
-  .tile--tall    { grid-column: span 1; grid-row: span 4; }
-  .tile--wide    { grid-column: span 2; grid-row: span 2; }
-  .tile--small   { grid-column: span 1; grid-row: span 2; }
-
-  .project-gallery { margin-left: 0; margin-right: 0; }
+  :root { --pad: 24px; --gap: 10px; --radius: 8px; }
+  .project-gallery { gap: 24px; }
 }
 
-/* ---------- Desktop: 1024px and up ---------- */
-
 @media (min-width: 1024px) {
-  :root {
-    --pad: 48px;
-    --gap: 28px;
-    --row: 140px;
-  }
-
-  .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-
+  :root { --pad: 40px; --gap: 12px; }
   .project-gallery { gap: 32px; }
 }
 
@@ -302,7 +315,9 @@ a.contact-item:focus-visible { color: var(--black); text-decoration: underline; 
 
 @media (prefers-reduced-motion: reduce) {
   .tile,
-  .tile-image img,
+  .tile img,
+  .tile::after,
+  .tile-title,
   .project-figure img { transition: none; }
   .tile:hover,
   .tile:focus-visible { transform: none !important; }

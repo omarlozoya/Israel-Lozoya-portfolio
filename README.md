@@ -8,27 +8,31 @@ All project content lives in **`js/projects.js`**. Each entry looks like this:
 
 ```js
 {
-  slug: "desert-house",                 // unique, lowercase-with-dashes (used in the link)
-  title: "Desert House",
-  location: "Glendale, AZ",
-  year: "2025",
-  type: "Residential",
-  size: "feature",                      // feature | large | tall | wide | small
-  cover: "images/projects/desert-house-cover.jpg",
+  slug: "arcadia-32",                   // unique, lowercase-with-dashes (used in the link)
+  title: "Arcadia 32",
+  tier: 1,                              // 1 = biggest box, 2 = next biggest, 3 = smaller
+  location: "",                         // optional, shown on the project page
+  year: "",
+  type: "",
+  cover: "images/projects/arcadia-32.jpg",
   images: [
-    "images/projects/desert-house-1.jpg",
-    "images/projects/desert-house-2.jpg"
+    "images/projects/arcadia-32.jpg"
   ],
-  description: "Two to four sentences about the project and your role."
+  description: ""
 }
 ```
 
-1. Put the image files in `images/projects/`. Use color images: the site shows them in black and white and fades them to color on hover.
-2. Add an entry to `js/projects.js`. **Order matters:** projects appear on the home page in list order, so put the best work first.
-3. Pick a `size`. Give your best one or two projects `feature`, strong ones `large`, and the rest `tall`, `wide` or `small`. Mixing sizes gives the collage look.
-4. When real projects are in, delete the `images/placeholders/` folder and the sample entries.
+The home page fits all eight projects on one screen with no scrolling. Each time it loads, the boxes get a random size and position, following each project's tier:
 
-Tip: keep images under about 500 KB each (around 2000px on the long side, JPG quality 80) so the site loads fast on phones.
+- **tier 1** (Miralina Resort, Arcadia 32): biggest boxes
+- **tier 2** (Sunlit Crest Residence, Apache Apartments): next biggest
+- **tier 3** (everything else): smaller boxes, sizes vary
+
+The layout is built for 2 tier-1, 2 tier-2 and 4 tier-3 projects.
+
+To swap a placeholder for a real image, put the file in `images/projects/` and change that project's `cover` and `images`. Use color images: the site shows them in black and white and fades them to color on hover. Covers are cropped to fill their box and centered, so keep the main subject near the middle.
+
+Tip: keep images under about 1 MB each (around 2400px on the long side, JPG quality 80) so the site loads fast on phones. On a Mac: `sips -Z 2400 -s formatOptions 80 big.jpg --out images/projects/small.jpg`.
 
 ## Previewing locally
 

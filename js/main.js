@@ -134,7 +134,7 @@
     if (p.type) {
       var type = document.createElement("span");
       type.className = "tile-type";
-      type.textContent = p.type;
+      type.textContent = "- " + p.type + " -";
       title.appendChild(type);
     }
     link.appendChild(title);

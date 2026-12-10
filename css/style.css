@@ -221,6 +221,16 @@ a.contact-item:focus-visible { color: var(--black); text-decoration: underline; 
   transition: opacity .45s var(--ease), transform .45s var(--ease);
 }
 
+/* Category under the title: Gotham Narrow, smaller, also sized to the box. */
+.tile-type {
+  display: block;
+  margin-top: .45em;
+  font-family: var(--font-narrow);
+  font-size: clamp(.55rem, 5cqmin, 1.3rem);
+  font-weight: 400;
+  letter-spacing: .14em;
+}
+
 .tile:hover img,
 .tile:focus-visible img { filter: var(--color-on); }
 

@@ -17,7 +17,9 @@
  *  slug:   short unique id used in the link, lowercase-with-dashes
  *  cover:  image shown in the home page box (cropped to fill it, centered)
  *  images: images shown on the project page, top to bottom
- *  location, year, type, description: shown on the project page;
+ *  type:   category shown under the title on the home page box
+ *          and on the project page (e.g. "Multifamily")
+ *  location, year, description: shown on the project page;
  *          leave as "" to hide
  *
  *  Put images in images/projects/. Images can be in full color: the
@@ -30,7 +32,7 @@ window.PROJECTS = [
     tier: 1,
     location: "",
     year: "",
-    type: "",
+    type: "Hospitality",
     cover: "images/placeholders/project-05-1.svg",
     images: [
       "images/placeholders/project-05-1.svg",
@@ -45,7 +47,7 @@ window.PROJECTS = [
     tier: 1,
     location: "",
     year: "",
-    type: "",
+    type: "Multifamily",
     cover: "images/projects/arcadia-32.jpg",
     images: [
       "images/projects/arcadia-32.jpg"
@@ -58,7 +60,7 @@ window.PROJECTS = [
     tier: 2,
     location: "",
     year: "",
-    type: "",
+    type: "Residential",
     cover: "images/placeholders/project-01-1.svg",
     images: [
       "images/placeholders/project-01-1.svg",
@@ -73,7 +75,7 @@ window.PROJECTS = [
     tier: 2,
     location: "",
     year: "",
-    type: "",
+    type: "Multifamily",
     cover: "images/projects/apache-apartments.jpg",
     images: [
       "images/projects/apache-apartments.jpg"
@@ -86,7 +88,7 @@ window.PROJECTS = [
     tier: 3,
     location: "",
     year: "",
-    type: "",
+    type: "Industrial",
     cover: "images/projects/wingspan.jpg",
     images: [
       "images/projects/wingspan.jpg"
@@ -99,7 +101,7 @@ window.PROJECTS = [
     tier: 3,
     location: "",
     year: "",
-    type: "",
+    type: "Multifamily",
     cover: "images/projects/twenty-four-twenty-apartments.jpg",
     images: [
       "images/projects/twenty-four-twenty-apartments.jpg"
@@ -112,7 +114,7 @@ window.PROJECTS = [
     tier: 3,
     location: "",
     year: "",
-    type: "",
+    type: "Residential",
     cover: "images/placeholders/project-02-1.svg",
     images: [
       "images/placeholders/project-02-1.svg",
@@ -127,7 +129,7 @@ window.PROJECTS = [
     tier: 3,
     location: "",
     year: "",
-    type: "",
+    type: "Residential",
     cover: "images/placeholders/project-06-1.svg",
     images: [
       "images/placeholders/project-06-1.svg",

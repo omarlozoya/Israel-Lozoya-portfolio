@@ -10,7 +10,7 @@
 //   tier 2 ->  8-9 cells (3x3, 4x2 or 2x4)
 //   tier 3 ->  4-6 cells (2x2, 3x2 or 2x3)
 (function () {
-  var LAYOUT = 1;
+  var LAYOUT = 13;
 
   var chosen = parseInt(new URLSearchParams(window.location.search).get("layout"), 10);
   var seed = chosen > 0 ? chosen : LAYOUT;
@@ -131,6 +131,12 @@
     var title = document.createElement("span");
     title.className = "tile-title";
     title.textContent = p.title;
+    if (p.type) {
+      var type = document.createElement("span");
+      type.className = "tile-type";
+      type.textContent = p.type;
+      title.appendChild(type);
+    }
     link.appendChild(title);
 
     grid.appendChild(link);

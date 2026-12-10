@@ -34,6 +34,15 @@ To swap a placeholder for a real image, put the file in `images/projects/` and c
 
 Tip: keep images under about 1 MB each (around 2400px on the long side, JPG quality 80) so the site loads fast on phones. On a Mac: `sips -Z 2400 -s formatOptions 80 big.jpg --out images/projects/small.jpg`.
 
+## Fonts
+
+The site is styled in **Gotham** (name and project titles), **Gotham Narrow** ("Architectural Portfolio") and **Gotham XNarrow** (contact line). Gotham is a paid font from Hoefler&Co, so it can't be bundled here for free:
+
+- On a computer with Gotham installed, the site shows real Gotham.
+- Everywhere else it falls back to free look-alikes bundled in `fonts/`: Montserrat for Gotham, and Sofia Sans Condensed / Extra Condensed for the narrow styles. Both are under the SIL Open Font License.
+
+To show real Gotham to every visitor, buy a web font license from typography.com, add their CSS `<link>` to `index.html` and `project.html`, and check that the family names they give match the ones at the top of `css/style.css` (`--font`, `--font-narrow`, `--font-xnarrow`).
+
 ## Previewing locally
 
 ```sh

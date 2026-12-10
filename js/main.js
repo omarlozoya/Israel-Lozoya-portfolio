@@ -1,12 +1,29 @@
 // Builds the home page from window.PROJECTS (see js/projects.js).
 //
 // All boxes fit on one screen. The screen is split into a grid of cells
-// (10 x 6 on wide screens, 6 x 10 on tall ones). On every load the boxes
-// get a random size and place, and always fill the whole grid:
+// (10 x 6 on wide screens, 6 x 10 on tall ones). The boxes are sized and
+// placed by a shuffle that always fills the whole grid. The shuffle is fixed
+// by LAYOUT, so the page looks the same on every visit. To try another
+// arrangement, open the site with ?layout=2 (3, 4, ...) at the end of the
+// address, then put the number you like here.
 //   tier 1 -> 12 cells (4x3 or 3x4)
 //   tier 2 ->  8-9 cells (3x3, 4x2 or 2x4)
 //   tier 3 ->  4-6 cells (2x2, 3x2 or 2x3)
 (function () {
+  var LAYOUT = 1;
+
+  var chosen = parseInt(new URLSearchParams(window.location.search).get("layout"), 10);
+  var seed = chosen > 0 ? chosen : LAYOUT;
+
+  // Repeatable random numbers: the same seed always gives the same layout.
+  var state;
+  function random() {
+    state = (state + 0x6D2B79F5) | 0;
+    var t = Math.imul(state ^ (state >>> 15), 1 | state);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  }
+
   var SHAPES = {
     1: [[4, 3], [3, 4]],
     2: [[3, 3], [4, 2], [2, 4]],
@@ -22,7 +39,7 @@
   function shuffle(list) {
     var a = list.slice();
     for (var i = a.length - 1; i > 0; i--) {
-      var j = Math.floor(Math.random() * (i + 1));
+      var j = Math.floor(random() * (i + 1));
       var t = a[i]; a[i] = a[j]; a[j] = t;
     }
     return a;
@@ -31,6 +48,7 @@
   // Try to lay out the projects on a cols x rows grid.
   // Returns [{x, y, w, h}] in the same order as `items`, or null.
   function solve(items, cols, rows) {
+    state = seed * 7919 + cols;
     var big = items.filter(function (it) { return it.tier < 3; });
     var small = items.filter(function (it) { return it.tier === 3; });
 
@@ -60,7 +78,7 @@
               if (fits(x, y, s[0], s[1])) options.push({ x: x, y: y, w: s[0], h: s[1] });
         });
         if (!options.length) return false;
-        var spot = options[Math.floor(Math.random() * options.length)];
+        var spot = options[Math.floor(random() * options.length)];
         mark(spot, true);
         spots[items.indexOf(it)] = spot;
         return true;

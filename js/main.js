@@ -117,10 +117,20 @@
   // Build the tiles once.
   var tiles = projects.map(function (it, i) {
     var p = it.p;
-    var link = document.createElement("a");
-    link.className = "tile";
-    link.href = "project.html?p=" + encodeURIComponent(p.slug);
-    link.setAttribute("aria-label", p.title);
+    // Ready projects are links; the others are plain boxes that look the
+    // same (and still color on hover) but can't be opened yet.
+    var link;
+    if (p.ready === true) {
+      link = document.createElement("a");
+      link.className = "tile";
+      link.href = "project.html?p=" + encodeURIComponent(p.slug);
+      link.setAttribute("aria-label", p.title);
+    } else {
+      link = document.createElement("div");
+      link.className = "tile tile--disabled";
+      link.setAttribute("role", "img");
+      link.setAttribute("aria-label", p.title + " (coming soon)");
+    }
 
     var img = document.createElement("img");
     img.src = p.cover;

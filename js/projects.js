@@ -14,120 +14,96 @@
  *  The layout is built for exactly 2 tier-1, 2 tier-2 and 4 tier-3
  *  projects (8 in total).
  *
- *  slug:   short unique id used in the link, lowercase-with-dashes
- *  cover:  image shown in the home page box (cropped to fill it, centered)
- *  images: images shown on the project page, top to bottom
- *  type:   category shown under the title on the home page box
- *          and on the project page (e.g. "Multifamily")
- *  location, year, description: shown on the project page;
- *          leave as "" to hide
+ *  slug:     short unique id used in the link, lowercase-with-dashes.
+ *            Must match the project's folder name in
+ *            images/Portfolio Images_Renderings/ ("Hideaway Residence"
+ *            becomes "hideaway-residence").
+ *  cover:    image shown in the home page box (cropped to fill it,
+ *            centered) and full screen at the top of the project page
+ *  type:     category shown under the title on the home page box
+ *            and as "Project Type" on the project page (e.g. "Multifamily")
+ *  location: shown as "Location" on the project page
+ *  ready:    true shows the project page; false keeps the tile on the
+ *            home page but it can't be opened yet
+ *  team, credits: optional. Leave them out to show the usual
+ *            "Israel J. Lozoya and PHX members" / "Israel J. Lozoya"
  *
- *  Put images in images/projects/. Images can be in full color: the
- *  site shows them in black and white and fades them to color on hover.
+ *  The PLANS, RENDERINGS and VIDEO on each project page come from
+ *  js/media.js, which tools/build-media.swift makes (see README).
+ *  Images can be in full color: the home page shows them in black and
+ *  white and fades them to color on hover.
  */
 window.PROJECTS = [
   {
     slug: "miralina-resort",
     title: "Miralina Resort",
     tier: 1,
-    location: "",
-    year: "",
+    location: "Paradise Valley, AZ",
     type: "Hospitality",
-    cover: "images/projects/miralina-resort.jpg",
-    images: [
-      "images/projects/miralina-resort.jpg"
-    ],
-    description: ""
+    ready: false,
+    cover: "images/projects/miralina-resort.jpg"
   },
   {
     slug: "arcadia-32",
     title: "Arcadia 32",
     tier: 1,
-    location: "",
-    year: "",
+    location: "Phoenix, AZ",
     type: "Multifamily",
-    cover: "images/projects/arcadia-32.jpg",
-    images: [
-      "images/projects/arcadia-32.jpg"
-    ],
-    description: ""
+    ready: false,
+    cover: "images/projects/arcadia-32.jpg"
   },
   {
     slug: "sunlit-crest-residence",
     title: "Sunlit Crest Residence",
     tier: 2,
-    location: "",
-    year: "",
+    location: "Cave Creek, AZ",
     type: "Residential",
-    cover: "images/projects/sunlit-crest-residence.jpg",
-    images: [
-      "images/projects/sunlit-crest-residence.jpg"
-    ],
-    description: ""
+    ready: false,
+    cover: "images/projects/sunlit-crest-residence.jpg"
   },
   {
     slug: "apache-apartments",
     title: "Apache Apartments",
     tier: 2,
-    location: "",
-    year: "",
+    location: "Tempe, AZ",
     type: "Multifamily",
-    cover: "images/projects/apache-apartments.jpg",
-    images: [
-      "images/projects/apache-apartments.jpg"
-    ],
-    description: ""
+    ready: false,
+    cover: "images/projects/apache-apartments.jpg"
   },
   {
     slug: "wingspan",
     title: "Wingspan",
     tier: 3,
-    location: "",
-    year: "",
+    location: "Chandler, AZ",
     type: "Industrial",
-    cover: "images/projects/wingspan.jpg",
-    images: [
-      "images/projects/wingspan.jpg"
-    ],
-    description: ""
+    ready: false,
+    cover: "images/projects/wingspan.jpg"
   },
   {
     slug: "twenty-four-twenty-apartments",
     title: "Twenty Four Twenty Apartments",
     tier: 3,
-    location: "",
-    year: "",
+    location: "Scottsdale, AZ",
     type: "Multifamily",
-    cover: "images/projects/twenty-four-twenty-apartments.jpg",
-    images: [
-      "images/projects/twenty-four-twenty-apartments.jpg"
-    ],
-    description: ""
+    ready: false,
+    cover: "images/projects/twenty-four-twenty-apartments.jpg"
   },
   {
     slug: "hideaway-residence",
     title: "Hideaway Residence",
     tier: 3,
-    location: "",
-    year: "",
+    location: "Phoenix, AZ",
     type: "Residential",
-    cover: "images/projects/hideaway-residence.jpg",
-    images: [
-      "images/projects/hideaway-residence.jpg"
-    ],
-    description: ""
+    ready: true,
+    cover: "images/projects/hideaway-residence.jpg"
   },
   {
     slug: "silverleaf-residence",
     title: "Silverleaf Residence",
     tier: 3,
-    location: "",
-    year: "",
+    location: "Scottsdale, AZ",
     type: "Residential",
-    cover: "images/projects/silverleaf-residence.jpg",
-    images: [
-      "images/projects/silverleaf-residence.jpg"
-    ],
-    description: ""
+    ready: false,
+    cover: "images/projects/silverleaf-residence.jpg"
   }
 ];

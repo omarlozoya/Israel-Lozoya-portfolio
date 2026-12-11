@@ -11,14 +11,13 @@ All project content lives in **`js/projects.js`**. Each entry looks like this:
   slug: "arcadia-32",                   // unique, lowercase-with-dashes (used in the link)
   title: "Arcadia 32",
   tier: 1,                              // 1 = biggest box, 2 = next biggest, 3 = smaller
-  location: "",                         // optional, shown on the project page
-  year: "",
-  type: "",
-  cover: "images/projects/arcadia-32.jpg",
-  images: [
-    "images/projects/arcadia-32.jpg"
-  ],
-  description: ""
+  location: "Phoenix, AZ",              // shown as "Location" on the project page
+  type: "Multifamily",                  // shown on the home page box and as "Project Type"
+  ready: false,                         // true = project page is live; false = box shows on the
+                                        // home page but can't be opened yet
+  cover: "images/projects/arcadia-32.jpg"
+  // team: "...", credits: "..."        // optional; defaults are "Israel J. Lozoya and PHX members"
+                                        // and "Israel J. Lozoya"
 }
 ```
 
@@ -30,9 +29,32 @@ The home page fits all eight projects on one screen with no scrolling. Each time
 
 The layout is built for 2 tier-1, 2 tier-2 and 4 tier-3 projects.
 
-To swap a placeholder for a real image, put the file in `images/projects/` and change that project's `cover` and `images`. Use color images: the site shows them in black and white and fades them to color on hover. Covers are cropped to fill their box and centered, so keep the main subject near the middle.
+All eight boxes always show on the home page, but only projects with `ready: true` can be opened. A project with `ready: false` keeps its box (same look, still colors on hover) but it isn't a link, and opening `project.html?p=<slug>` directly shows "Project not found". When a project's content is final, build its media with `swift tools/build-media.swift <slug>` (see below) and set `ready: true`.
+
+To change a cover, put the file in `images/projects/` and change that project's `cover`. Use color images: the site shows them in black and white and fades them to color on hover. Covers are cropped to fill their box and centered, so keep the main subject near the middle.
 
 Tip: keep images under about 1 MB each (around 2400px on the long side, JPG quality 80) so the site loads fast on phones. On a Mac: `sips -Z 2400 -s formatOptions 80 big.jpg --out images/projects/small.jpg`.
+
+## Project pages: plans, renderings and video
+
+Every project uses the same page (`project.html?p=<slug>`). The cover fills the screen, and below it are **+ PLANS**, **+ RENDERINGS** and **+ VIDEO**. A section with no files is left out.
+
+The files come from the original folders in `images/Portfolio Images_Renderings/<Project Name>/`:
+
+- `Plans/`: PDFs (every page becomes one image) or images
+- `Renderings/`: images, or PDFs (every page becomes one image), subfolders included
+- any `.mp4` or `.mov` anywhere in the project folder: video
+
+The folder name must match the project's slug: "Hideaway Residence" becomes `hideaway-residence`. After adding or changing files, run this on a Mac, in the repo folder:
+
+```sh
+swift tools/build-media.swift                      # every project
+swift tools/build-media.swift hideaway-residence   # just one
+```
+
+Building one project keeps the others already in `js/media.js`. Building every project also makes media for projects that are still `ready: false`; that's harmless (their pages stay hidden) but adds files to the repo, so you may prefer to build only the ready ones.
+
+It writes web-sized images (2400px on the long side) and videos to `images/projects/<slug>/` and the list of files to `js/media.js`. Videos over 95 MB are re-encoded smaller, because GitHub refuses files over 100 MB. The original folder is too big for GitHub, so it is kept out of the repo by `.gitignore`. Keep a copy of it somewhere safe.
 
 ## Fonts
 
@@ -60,4 +82,4 @@ Then open http://localhost:8000.
 
 ## Making updates show up right away
 
-Browsers keep a copy of the site's style and script files for up to 10 minutes. `index.html` and `project.html` load them with a version tag, such as `css/style.css?v=20261211c`. After you change any file in `css/` or `js/`, change that tag in both pages (any new value works, e.g. today's date). Visitors' browsers then load the new files instead of the copies they saved.
+Browsers keep a copy of the site's style and script files for up to 10 minutes. `index.html` and `project.html` load them with a version tag, such as `css/style.css?v=20261211e`. After you change any file in `css/` or `js/`, change that tag in both pages (any new value works, e.g. today's date). Visitors' browsers then load the new files instead of the copies they saved.

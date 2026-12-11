@@ -1,0 +1,250 @@
+// Turns the original project files into web-ready files for the project pages.
+//
+//   Run from the repo folder:   swift tools/build-media.swift
+//   Only one project:           swift tools/build-media.swift hideaway-residence
+//
+// It reads   images/Portfolio Images_Renderings/<Project Name>/
+//                Plans/        PDFs (every page becomes one image) or images
+//                Renderings/   images, or PDFs (every page becomes one image)
+//                any .mp4 / .mov anywhere in the project folder -> VIDEO
+// and writes images/projects/<project-slug>/plans|renderings|video/ plus
+// js/media.js, the list of files the project pages show.
+//
+// The original folder is not uploaded to GitHub (see .gitignore): it is too big
+// and has files over GitHub's 100 MB limit. Only the converted files are.
+
+import AppKit
+import AVFoundation
+import Foundation
+import ImageIO
+import PDFKit
+import UniformTypeIdentifiers
+
+let sourceRoot = "images/Portfolio Images_Renderings"
+let outputRoot = "images/projects"
+let manifestPath = "js/media.js"
+
+let maxEdge = 2400            // longest side of every image, in pixels
+let jpegQuality = 0.78
+let maxVideoBytes = 95_000_000  // GitHub refuses files over 100 MB
+
+// Files that are not Israel's work (product photos downloaded for reference).
+let skipNames: Set<String> = [
+  "Thumbs.db", ".DS_Store",
+  "Modern-Exterior-Window-picture-frame-trim.webp",
+  "rustwall-a606-10.jpg",
+]
+
+// Per-file changes, by original file name.
+//   skip:      leave the file out
+//   keepLeft:  keep only this fraction of the width, from the left
+//              (cuts off a sheet's title block on the right edge)
+//   start/end: trim a video, in seconds
+struct Adjust { var skip = false; var keepLeft = 1.0; var start: Double? = nil; var end: Double? = nil }
+let adjustments: [String: Adjust] = [
+  // Hideaway: title block shows the site address; aerial view shows the neighborhood.
+  "23141 - A6.2 ELEVATIONS.pdf": Adjust(keepLeft: 0.9),
+  "Rear View.png": Adjust(skip: true),
+  "23141 - Hideaway Residence - DD Animation.mp4": Adjust(start: 5, end: 80),
+]
+func adjust(_ path: String) -> Adjust { adjustments[(path as NSString).lastPathComponent] ?? Adjust() }
+
+let imageExts: Set<String> = ["png", "jpg", "jpeg", "webp", "tif", "tiff", "heic"]
+let videoExts: Set<String> = ["mp4", "mov", "m4v"]
+
+let fm = FileManager.default
+
+func slugify(_ s: String) -> String {
+  let lowered = s.lowercased()
+  var out = ""
+  for ch in lowered {
+    if ch.isLetter || ch.isNumber { out.append(ch) } else if !out.hasSuffix("-") { out.append("-") }
+  }
+  return out.trimmingCharacters(in: CharacterSet(charactersIn: "-"))
+}
+
+/// Every file under `dir`, sorted the way Finder sorts names (A2 before A10).
+func files(under dir: String) -> [String] {
+  guard let e = fm.enumerator(atPath: dir) else { return [] }
+  var list: [String] = []
+  for case let rel as String in e {
+    var isDir: ObjCBool = false
+    let full = (dir as NSString).appendingPathComponent(rel)
+    if fm.fileExists(atPath: full, isDirectory: &isDir), !isDir.boolValue,
+       !skipNames.contains((rel as NSString).lastPathComponent) {
+      list.append(full)
+    }
+  }
+  return list.sorted { $0.localizedStandardCompare($1) == .orderedAscending }
+}
+
+func ext(_ path: String) -> String { (path as NSString).pathExtension.lowercased() }
+
+/// Draws `image` onto a white canvas no bigger than maxEdge and saves it as a JPEG.
+func writeJPEG(_ original: CGImage, to path: String, keepLeft: Double = 1.0) {
+  var image = original
+  if keepLeft < 1.0, let cut = original.cropping(to: CGRect(x: 0, y: 0,
+      width: Int(Double(original.width) * keepLeft), height: original.height)) { image = cut }
+  let w = image.width, h = image.height
+  let scale = min(1.0, Double(maxEdge) / Double(max(w, h)))
+  let tw = max(1, Int((Double(w) * scale).rounded())), th = max(1, Int((Double(h) * scale).rounded()))
+  guard let ctx = CGContext(data: nil, width: tw, height: th, bitsPerComponent: 8, bytesPerRow: 0,
+                            space: CGColorSpace(name: CGColorSpace.sRGB)!,
+                            bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue) else { return }
+  ctx.setFillColor(CGColor(red: 1, green: 1, blue: 1, alpha: 1))
+  ctx.fill(CGRect(x: 0, y: 0, width: tw, height: th))
+  ctx.interpolationQuality = .high
+  ctx.draw(image, in: CGRect(x: 0, y: 0, width: tw, height: th))
+  guard let flat = ctx.makeImage(),
+        let dest = CGImageDestinationCreateWithURL(URL(fileURLWithPath: path) as CFURL,
+                                                   UTType.jpeg.identifier as CFString, 1, nil) else { return }
+  CGImageDestinationAddImage(dest, flat, [kCGImageDestinationLossyCompressionQuality: jpegQuality] as CFDictionary)
+  CGImageDestinationFinalize(dest)
+}
+
+/// Returns the images for one file: one for a picture, one per page for a PDF.
+func convert(_ src: String, into dir: String, startingAt n: inout Int, web: String) -> [String] {
+  var made: [String] = []
+  func nextName() -> (String, String) {
+    n += 1
+    let name = String(format: "%03d.jpg", n)
+    return ((dir as NSString).appendingPathComponent(name), web + "/" + name)
+  }
+  if ext(src) == "pdf" {
+    guard let doc = PDFDocument(url: URL(fileURLWithPath: src)) else {
+      print("  ! could not open \(src)"); return []
+    }
+    for i in 0..<doc.pageCount {
+      autoreleasepool {
+        guard let page = doc.page(at: i) else { return }
+        let box = page.bounds(for: .cropBox)
+        let rotated = page.rotation % 180 != 0
+        let pw = rotated ? box.height : box.width, ph = rotated ? box.width : box.height
+        let scale = Double(maxEdge) / Double(max(pw, ph))
+        let size = NSSize(width: pw * scale, height: ph * scale)
+        let thumb = page.thumbnail(of: size, for: .cropBox)
+        var rect = NSRect(origin: .zero, size: thumb.size)
+        if let cg = thumb.cgImage(forProposedRect: &rect, context: nil, hints: nil) {
+          let (file, url) = nextName()
+          writeJPEG(cg, to: file, keepLeft: adjust(src).keepLeft)
+          made.append(url)
+        }
+      }
+    }
+    print("  \((src as NSString).lastPathComponent): \(doc.pageCount) page(s)")
+  } else {
+    let opts = [kCGImageSourceShouldCache: false] as CFDictionary
+    guard let source = CGImageSourceCreateWithURL(URL(fileURLWithPath: src) as CFURL, opts) else { return [] }
+    let thumbOpts = [
+      kCGImageSourceCreateThumbnailFromImageAlways: true,
+      kCGImageSourceCreateThumbnailWithTransform: true,
+      kCGImageSourceThumbnailMaxPixelSize: maxEdge,
+    ] as CFDictionary
+    if let cg = CGImageSourceCreateThumbnailAtIndex(source, 0, thumbOpts) {
+      let (file, url) = nextName()
+      writeJPEG(cg, to: file, keepLeft: adjust(src).keepLeft)
+      made.append(url)
+    }
+  }
+  return made
+}
+
+/// Copies a video, or shrinks it when it is over GitHub's size limit. Also saves a poster frame.
+func convertVideo(_ src: String, into dir: String, index: Int, web: String) -> [String: String]? {
+  let name = String(format: "%03d", index)
+  let out = (dir as NSString).appendingPathComponent(name + ".mp4")
+  let poster = (dir as NSString).appendingPathComponent(name + ".jpg")
+  let size = (try? fm.attributesOfItem(atPath: src)[.size] as? Int) ?? 0
+  let a = adjust(src)
+  var trim: [String] = []
+  if let start = a.start { trim += ["--start", String(start)] }
+  if let end = a.end { trim += ["--duration", String(end - (a.start ?? 0))] }
+  if size <= maxVideoBytes && trim.isEmpty {
+    try? fm.copyItem(atPath: src, toPath: out)
+  } else {
+    for preset in ["Preset1920x1080", "Preset1280x720", "Preset960x540"] {
+      print("  converting video with \(preset)...")
+      let p = Process()
+      p.executableURL = URL(fileURLWithPath: "/usr/bin/avconvert")
+      p.arguments = ["-s", src, "-p", preset, "-o", out, "--replace"] + trim
+      try? p.run(); p.waitUntilExit()
+      let newSize = (try? fm.attributesOfItem(atPath: out)[.size] as? Int) ?? Int.max
+      if p.terminationStatus == 0 && newSize <= maxVideoBytes { break }
+    }
+  }
+  guard fm.fileExists(atPath: out) else { print("  ! video failed: \(src)"); return nil }
+  let gen = AVAssetImageGenerator(asset: AVURLAsset(url: URL(fileURLWithPath: out)))
+  gen.appliesPreferredTrackTransform = true
+  var entry = ["src": web + "/" + name + ".mp4"]
+  if let frame = try? gen.copyCGImage(at: CMTime(seconds: 1, preferredTimescale: 600), actualTime: nil) {
+    writeJPEG(frame, to: poster)
+    entry["poster"] = web + "/" + name + ".jpg"
+  }
+  let mb = Double((try? fm.attributesOfItem(atPath: out)[.size] as? Int) ?? 0) / 1_000_000
+  print("  video: \((src as NSString).lastPathComponent) -> \(String(format: "%.0f", mb)) MB")
+  return entry
+}
+
+// ---------- Read the existing list so other projects are kept when building one ----------
+
+var manifest: [String: Any] = [:]
+if let text = try? String(contentsOfFile: manifestPath, encoding: .utf8),
+   let start = text.firstIndex(of: "{"), let end = text.lastIndex(of: "}"),
+   let data = String(text[start...end]).data(using: .utf8),
+   let parsed = try? JSONSerialization.jsonObject(with: data) as? [String: Any] {
+  manifest = parsed
+}
+
+let only = Set(CommandLine.arguments.dropFirst())
+let projects = ((try? fm.contentsOfDirectory(atPath: sourceRoot)) ?? [])
+  .filter { !$0.hasPrefix(".") }
+  .sorted()
+
+for folder in projects {
+  let slug = slugify(folder)
+  if !only.isEmpty && !only.contains(slug) { continue }
+  let projectDir = (sourceRoot as NSString).appendingPathComponent(folder)
+  var isDir: ObjCBool = false
+  guard fm.fileExists(atPath: projectDir, isDirectory: &isDir), isDir.boolValue else { continue }
+  print("\(folder) -> \(slug)")
+
+  var entry: [String: Any] = [:]
+  let all = files(under: projectDir).filter { !adjust($0).skip }
+
+  for section in ["plans", "renderings"] {
+    let out = "\(outputRoot)/\(slug)/\(section)"
+    try? fm.removeItem(atPath: out)
+    try? fm.createDirectory(atPath: out, withIntermediateDirectories: true)
+    let prefix = (projectDir as NSString).appendingPathComponent(section == "plans" ? "Plans" : "Renderings") + "/"
+    var n = 0
+    var list: [String] = []
+    for f in all where f.hasPrefix(prefix) && (ext(f) == "pdf" || imageExts.contains(ext(f))) {
+      list += convert(f, into: out, startingAt: &n, web: out)
+    }
+    if list.isEmpty { try? fm.removeItem(atPath: out) } else { entry[section] = list }
+    print("  \(section): \(list.count) image(s)")
+  }
+
+  let videoOut = "\(outputRoot)/\(slug)/video"
+  try? fm.removeItem(atPath: videoOut)
+  var videos: [[String: String]] = []
+  for f in all where videoExts.contains(ext(f)) {
+    try? fm.createDirectory(atPath: videoOut, withIntermediateDirectories: true)
+    if let v = convertVideo(f, into: videoOut, index: videos.count + 1, web: videoOut) { videos.append(v) }
+  }
+  if !videos.isEmpty { entry["video"] = videos }
+
+  manifest[slug] = entry
+}
+
+// ---------- Write js/media.js ----------
+
+let json = try JSONSerialization.data(withJSONObject: manifest, options: [.prettyPrinted, .sortedKeys, .withoutEscapingSlashes])
+let header = """
+// Made by tools/build-media.swift: do not edit by hand.
+// The plans, renderings and videos shown on each project page.
+
+"""
+try (header + "window.PROJECT_MEDIA = " + String(data: json, encoding: .utf8)! + ";\n")
+  .write(toFile: manifestPath, atomically: true, encoding: .utf8)
+print("Wrote \(manifestPath)")

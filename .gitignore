@@ -1,0 +1,5 @@
+# Original project files: too large for GitHub (some are over 100 MB).
+# tools/build-media.swift turns them into the web files in images/projects/.
+images/Portfolio Images_Renderings/
+.DS_Store
+*.tmp.html

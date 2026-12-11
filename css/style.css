@@ -528,9 +528,9 @@ video.viewer-media { background: #000; }
 }
 .site-footer p { margin: 0; }
 .footer-note {
-  max-width: 560px;
+  max-width: 640px;
   font-family: var(--font-narrow);
-  font-size: .85rem;
+  font-size: .78rem;
   line-height: 1.5;
   letter-spacing: .02em;
   text-transform: none;

@@ -80,6 +80,11 @@ Then open http://localhost:8000.
 3. Under **Build and deployment**, choose **Deploy from a branch**, then branch **`main`** and folder **`/ (root)`**, and click **Save**.
 4. After a minute the site is live at `https://omarlozoya.github.io/Israel-Lozoya-portfolio/`.
 
+## Privacy: password and search engines
+
+- **Password screen.** `js/gate.js` covers every page with a password box. Once the right password is entered, that browser remembers it. To change the password, run `printf '%s' 'new-password' | shasum -a 256` in Terminal and paste the result into `PASSWORD_HASH` in `js/gate.js`. GitHub Pages has no real login, so the check runs in the browser: it keeps casual visitors out, but the image files themselves are still public on GitHub.
+- **Search engines.** Every page has `<meta name="robots" content="noindex, nofollow, noarchive">`, which tells search engines not to list, follow or cache it. Add that line to any new page. `robots.txt` asks crawlers to stay out of the whole site.
+
 ## Making updates show up right away
 
-Browsers keep a copy of the site's style and script files for up to 10 minutes. `index.html` and `project.html` load them with a version tag, such as `css/style.css?v=20261211f`. After you change any file in `css/` or `js/`, change that tag in both pages (any new value works, e.g. today's date). Visitors' browsers then load the new files instead of the copies they saved.
+Browsers keep a copy of the site's style and script files for up to 10 minutes. `index.html` and `project.html` load them with a version tag, such as `css/style.css?v=20261211g`. After you change any file in `css/` or `js/`, change that tag in both pages (any new value works, e.g. today's date). Visitors' browsers then load the new files instead of the copies they saved.

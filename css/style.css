@@ -534,6 +534,105 @@ video.viewer-media { background: #000; }
   :root { --pad: 40px; --gap: 12px; }
 }
 
+/* ---------- Password screen (js/gate.js) ---------- */
+
+.gate-locked body { overflow: hidden; }
+.gate-locked body > *:not(.gate) { visibility: hidden; }
+
+.gate {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: var(--white);
+  color: var(--black);
+  transition: opacity .45s var(--ease);
+}
+.gate--open { opacity: 0; pointer-events: none; }
+
+.gate-box {
+  width: 100%;
+  max-width: 380px;
+  animation: gate-in .6s var(--ease) both;
+}
+.gate-title {
+  margin: 0 0 40px;
+  font-family: var(--font);
+  font-size: clamp(1.35rem, 4vw, 1.75rem);
+  font-weight: 400;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+.gate-title b { font-weight: 700; display: block; }
+.gate-subtitle {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--font-narrow);
+  font-size: .58em;
+  letter-spacing: .12em;
+  color: var(--gray);
+}
+.gate-label {
+  display: block;
+  margin-bottom: 8px;
+  font-family: var(--font-narrow);
+  font-size: .85rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.gate-row { display: flex; gap: 8px; }
+.gate-input {
+  flex: 1;
+  min-width: 0;
+  height: 46px;
+  padding: 0 14px;
+  border: 1px solid var(--black);
+  border-radius: 0;
+  background: var(--white);
+  color: var(--black);
+  font: inherit;
+  font-size: 1rem; /* 16px+ keeps iPhones from zooming in */
+}
+.gate-input:focus { outline: 2px solid var(--black); outline-offset: 2px; }
+.gate-button {
+  height: 46px;
+  padding: 0 20px;
+  border: 1px solid var(--black);
+  border-radius: 0;
+  background: var(--black);
+  color: var(--white);
+  font-family: var(--font-narrow);
+  font-size: .95rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background .2s, color .2s;
+}
+.gate-button:hover,
+.gate-button:focus-visible { background: var(--white); color: var(--black); }
+.gate-button:focus-visible { outline: 2px solid var(--black); outline-offset: 2px; }
+.gate-error {
+  min-height: 1.4em;
+  margin: 12px 0 0;
+  font-family: var(--font-narrow);
+  font-size: .9rem;
+  color: #b00020;
+}
+.gate-shake { animation: gate-shake .4s ease; }
+
+@keyframes gate-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes gate-shake {
+  20%, 60% { transform: translateX(-6px); }
+  40%, 80% { transform: translateX(6px); }
+}
+
 /* ---------- Reduced motion ---------- */
 
 @media (prefers-reduced-motion: reduce) {
@@ -543,7 +642,10 @@ video.viewer-media { background: #000; }
   .tile-title,
   .media-panel,
   .viewer-media,
-  .viewer-arrow { transition: none; }
+  .viewer-arrow,
+  .gate { transition: none; }
+  .gate-box,
+  .gate-shake { animation: none; }
   .tile:hover,
   .tile:focus-visible { transform: none !important; }
 }

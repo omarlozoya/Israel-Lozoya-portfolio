@@ -83,43 +83,46 @@ main,
 .site-header {
   padding-top: clamp(12px, 2.4vh, 28px);
   padding-bottom: clamp(10px, 2vh, 22px);
-  text-align: center;
+  /* Name + email on the left, "Architectural Portfolio" centered. */
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: first baseline;
+  column-gap: 1rem;
+}
+
+.identity { grid-column: 1; min-width: 0; text-align: left; }
+
+.name,
+.subtitle {
+  margin: 0;
+  font-size: clamp(1rem, 2.4vw, 1.75rem);
+  line-height: 1.2;
+  text-transform: uppercase;
+  white-space: nowrap;
 }
 
 .name {
-  margin: 0;
-  font-size: clamp(1rem, 3.2vw, 2rem);
-  font-weight: 400;
-  line-height: 1.2;
+  font-weight: 700;
   letter-spacing: .08em;
-  text-transform: uppercase;
 }
 
 .name a { text-decoration: none; }
-.name b { font-weight: 700; }
-.name .subtitle { font-family: var(--font-narrow); letter-spacing: .1em; }
-.name b,
-.name .subtitle { white-space: nowrap; }
 
-.sep {
-  margin: 0 .7em;
-  color: #bdbdbd;
+.subtitle {
+  grid-column: 2;
+  font-family: var(--font-narrow);
   font-weight: 400;
+  letter-spacing: .1em;
+  text-align: center;
 }
 
 .contact {
   margin: .2rem 0 0;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
   font-family: var(--font-xnarrow);
-  font-size: clamp(.8rem, 3.6vw, 1.1rem);
+  font-size: clamp(.8rem, 1.6vw, 1.1rem);
   letter-spacing: .05em;
   color: var(--gray);
 }
-
-.contact .sep { margin: 0 .6em; }
 
 .contact-item {
   padding: 2px 0;
@@ -129,12 +132,14 @@ main,
 a.contact-item:hover,
 a.contact-item:focus-visible { color: var(--black); text-decoration: underline; }
 
-/* Narrow phones: put "Architectural Portfolio" on its own line. */
-@media (max-width: 559px) {
-  .name .sep { display: none; }
+/* Narrow screens: stack the name and email on the left,
+   "Architectural Portfolio" centered on its own line below. */
+@media (max-width: 759px) {
+  .site-header { grid-template-columns: 1fr; row-gap: .35rem; }
+  .identity, .subtitle { grid-column: 1; }
   .name { font-size: clamp(1rem, 5.4vw, 1.5rem); }
-  .name .subtitle { display: block; font-size: .72em; }
-  .contact .sep { margin: 0 .45em; }
+  .subtitle { font-size: clamp(.8rem, 4vw, 1.1rem); }
+  .contact { font-size: clamp(.8rem, 3.6vw, 1rem); }
 }
 
 /* ---------- Home page: everything fits on one screen ---------- */

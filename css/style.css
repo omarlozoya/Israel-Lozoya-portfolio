@@ -91,7 +91,7 @@ main,
   font-size: clamp(1rem, 2.4vw, 1.75rem);
   font-weight: 400;
   line-height: 1.2;
-  letter-spacing: .08em;
+  letter-spacing: .05em;
   text-transform: uppercase;
 }
 
@@ -99,7 +99,7 @@ main,
 .name b { font-weight: 700; white-space: nowrap; }
 
 .sep {
-  margin: 0 .6em;
+  margin: 0 .35em;
   color: #bdbdbd;
   font-weight: 400;
 }
@@ -107,7 +107,7 @@ main,
 .subtitle {
   font-family: var(--font-narrow);
   font-size: max(.62em, .75rem);
-  letter-spacing: .1em;
+  letter-spacing: .07em;
   white-space: nowrap;
 }
 

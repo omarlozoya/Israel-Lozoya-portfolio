@@ -365,7 +365,7 @@ a.contact-item:focus-visible { color: var(--black); text-decoration: underline; 
   background: none;
   color: var(--black);
   font-family: var(--font-narrow);
-  font-size: clamp(1rem, 1.8vw, 1.3rem);
+  font-size: clamp(1.15rem, 2.1vw, 1.55rem);
   font-weight: 500;
   letter-spacing: .08em;
   text-align: left;
@@ -426,6 +426,10 @@ a.contact-item:focus-visible { color: var(--black); text-decoration: underline; 
 }
 
 video.viewer-media { background: #000; }
+
+/* Plans: square corners. Renderings: fill the whole box. */
+.media-section--plans .viewer-stage { border-radius: 0; }
+.media-section--renderings .viewer-media { object-fit: cover; }
 .viewer-media.is-loading { opacity: .35; }
 
 .viewer:focus-visible .viewer-stage { box-shadow: 0 0 0 2px var(--black); }
@@ -493,6 +497,18 @@ video.viewer-media { background: #000; }
   text-transform: uppercase;
   text-decoration: none;
 }
+
+.back--bottom {
+  display: flex;
+  width: fit-content;
+  max-width: var(--max);
+  margin: 24px auto 0;
+  padding: 0 var(--pad);
+  font-family: var(--font-narrow);
+  font-size: clamp(1rem, 1.6vw, 1.15rem);
+}
+
+.project-page .back--bottom { margin-left: max(0px, calc((100% - var(--max)) / 2)); }
 
 .back:hover,
 .back:focus-visible { text-decoration: underline; }

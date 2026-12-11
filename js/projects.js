@@ -26,7 +26,7 @@
  *  ready:    true shows the project page; false keeps the tile on the
  *            home page but it can't be opened yet
  *  team, credits: optional. Leave them out to show the usual
- *            "Israel J. Lozoya and PHX members" / "Israel J. Lozoya"
+ *            "Israel J. Lozoya and PHX Architecture members" / "Israel J. Lozoya"
  *
  *  The PLANS, RENDERINGS and VIDEO on each project page come from
  *  js/media.js, which tools/build-media.swift makes (see README).

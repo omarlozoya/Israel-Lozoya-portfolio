@@ -2,6 +2,7 @@
 //
 //   Run from the repo folder:   swift tools/build-media.swift
 //   Only one project:           swift tools/build-media.swift hideaway-residence
+//   Convert videos again too:   swift tools/build-media.swift hideaway-residence --video
 //
 // It reads   images/Portfolio Images_Renderings/<Project Name>/
 //                Plans/        PDFs (every page becomes one image) or images
@@ -42,8 +43,8 @@ let skipNames: Set<String> = [
 //   start/end: trim a video, in seconds
 struct Adjust { var skip = false; var keepLeft = 1.0; var start: Double? = nil; var end: Double? = nil }
 let adjustments: [String: Adjust] = [
-  // Hideaway: title block shows the site address; aerial view shows the neighborhood.
-  "23141 - A6.2 ELEVATIONS.pdf": Adjust(keepLeft: 0.9),
+  // Hideaway: last sheet left out; aerial view shows the neighborhood.
+  "23141 - A6.2 ELEVATIONS.pdf": Adjust(skip: true),
   "Rear View.png": Adjust(skip: true),
   "23141 - Hideaway Residence - DD Animation.mp4": Adjust(start: 5, end: 80),
 ]
@@ -159,7 +160,10 @@ func convertVideo(_ src: String, into dir: String, index: Int, web: String) -> [
   var trim: [String] = []
   if let start = a.start { trim += ["--start", String(start)] }
   if let end = a.end { trim += ["--duration", String(end - (a.start ?? 0))] }
-  if size <= maxVideoBytes && trim.isEmpty {
+  if fm.fileExists(atPath: out) && !redoVideos {
+    print("  video: keeping existing \(name).mp4 (add --video to convert it again)")
+  } else if size <= maxVideoBytes && trim.isEmpty {
+    try? fm.removeItem(atPath: out)
     try? fm.copyItem(atPath: src, toPath: out)
   } else {
     for preset in ["Preset1920x1080", "Preset1280x720", "Preset960x540"] {
@@ -195,7 +199,10 @@ if let text = try? String(contentsOfFile: manifestPath, encoding: .utf8),
   manifest = parsed
 }
 
-let only = Set(CommandLine.arguments.dropFirst())
+// Videos are slow to convert and every new copy adds tens of MB to the repo's
+// history, so an existing video is kept unless --video is given.
+let redoVideos = CommandLine.arguments.contains("--video")
+let only = Set(CommandLine.arguments.dropFirst().filter { !$0.hasPrefix("--") })
 let projects = ((try? fm.contentsOfDirectory(atPath: sourceRoot)) ?? [])
   .filter { !$0.hasPrefix(".") }
   .sorted()
@@ -226,7 +233,6 @@ for folder in projects {
   }
 
   let videoOut = "\(outputRoot)/\(slug)/video"
-  try? fm.removeItem(atPath: videoOut)
   var videos: [[String: String]] = []
   for f in all where videoExts.contains(ext(f)) {
     try? fm.createDirectory(atPath: videoOut, withIntermediateDirectories: true)

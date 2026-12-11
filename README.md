@@ -16,7 +16,7 @@ All project content lives in **`js/projects.js`**. Each entry looks like this:
   ready: false,                         // true = project page is live; false = box shows on the
                                         // home page but can't be opened yet
   cover: "images/projects/arcadia-32.jpg"
-  // team: "...", credits: "..."        // optional; defaults are "Israel J. Lozoya and PHX members"
+  // team: "...", credits: "..."        // optional; defaults are "Israel J. Lozoya and PHX Architecture members"
                                         // and "Israel J. Lozoya"
 }
 ```
@@ -54,7 +54,7 @@ swift tools/build-media.swift hideaway-residence   # just one
 
 Building one project keeps the others already in `js/media.js`. Building every project also makes media for projects that are still `ready: false`; that's harmless (their pages stay hidden) but adds files to the repo, so you may prefer to build only the ready ones.
 
-It writes web-sized images (2400px on the long side) and videos to `images/projects/<slug>/` and the list of files to `js/media.js`. Videos over 95 MB are re-encoded smaller, because GitHub refuses files over 100 MB. The original folder is too big for GitHub, so it is kept out of the repo by `.gitignore`. Keep a copy of it somewhere safe.
+It writes web-sized images (2400px on the long side) and videos to `images/projects/<slug>/` and the list of files to `js/media.js`. Videos over 95 MB are re-encoded smaller, because GitHub refuses files over 100 MB. A video that was already converted is kept as is; add `--video` to convert it again (each new copy adds its full size to the repo's history, so only do this when the video really changed). Per-file changes, such as leaving a sheet out, cropping it, or trimming a video, are listed under `adjustments` at the top of the tool. The original folder is too big for GitHub, so it is kept out of the repo by `.gitignore`. Keep a copy of it somewhere safe.
 
 ## Fonts
 
@@ -82,4 +82,4 @@ Then open http://localhost:8000.
 
 ## Making updates show up right away
 
-Browsers keep a copy of the site's style and script files for up to 10 minutes. `index.html` and `project.html` load them with a version tag, such as `css/style.css?v=20261211e`. After you change any file in `css/` or `js/`, change that tag in both pages (any new value works, e.g. today's date). Visitors' browsers then load the new files instead of the copies they saved.
+Browsers keep a copy of the site's style and script files for up to 10 minutes. `index.html` and `project.html` load them with a version tag, such as `css/style.css?v=20261211f`. After you change any file in `css/` or `js/`, change that tag in both pages (any new value works, e.g. today's date). Visitors' browsers then load the new files instead of the copies they saved.

@@ -2,7 +2,7 @@
 // the link, then fills itself in from window.PROJECTS (js/projects.js) and
 // window.PROJECT_MEDIA (js/media.js).
 (function () {
-  var DEFAULT_TEAM = "Israel J. Lozoya and PHX members";
+  var DEFAULT_TEAM = "Israel J. Lozoya and PHX Architecture members";
   var DEFAULT_CREDITS = "Israel J. Lozoya";
 
   var main = document.getElementById("project");
@@ -79,9 +79,13 @@
   });
   if (sections.children.length) main.appendChild(sections);
 
+  var back = el("a", "back back--bottom", "← All work");
+  back.href = "./";
+  main.appendChild(back);
+
   function makeSection(s, items) {
     var id = "panel-" + s.key;
-    var wrap = el("section", "media-section");
+    var wrap = el("section", "media-section media-section--" + s.key);
     var button = el("button", "media-toggle");
     button.type = "button";
     button.setAttribute("aria-expanded", "false");

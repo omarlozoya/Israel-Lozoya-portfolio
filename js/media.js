@@ -8,8 +8,7 @@ window.PROJECT_MEDIA = {
       "images/projects/hideaway-residence/plans/003.jpg",
       "images/projects/hideaway-residence/plans/004.jpg",
       "images/projects/hideaway-residence/plans/005.jpg",
-      "images/projects/hideaway-residence/plans/006.jpg",
-      "images/projects/hideaway-residence/plans/007.jpg"
+      "images/projects/hideaway-residence/plans/006.jpg"
     ],
     "renderings" : [
       "images/projects/hideaway-residence/renderings/001.jpg",

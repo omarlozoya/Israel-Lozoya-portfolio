@@ -33,11 +33,9 @@ window.PROJECTS = [
     location: "",
     year: "",
     type: "Hospitality",
-    cover: "images/placeholders/project-05-1.svg",
+    cover: "images/projects/miralina-resort.jpg",
     images: [
-      "images/placeholders/project-05-1.svg",
-      "images/placeholders/project-05-2.svg",
-      "images/placeholders/project-05-3.svg"
+      "images/projects/miralina-resort.jpg"
     ],
     description: ""
   },
@@ -61,11 +59,9 @@ window.PROJECTS = [
     location: "",
     year: "",
     type: "Residential",
-    cover: "images/placeholders/project-01-1.svg",
+    cover: "images/projects/sunlit-crest-residence.jpg",
     images: [
-      "images/placeholders/project-01-1.svg",
-      "images/placeholders/project-01-2.svg",
-      "images/placeholders/project-01-3.svg"
+      "images/projects/sunlit-crest-residence.jpg"
     ],
     description: ""
   },
@@ -115,11 +111,9 @@ window.PROJECTS = [
     location: "",
     year: "",
     type: "Residential",
-    cover: "images/placeholders/project-02-1.svg",
+    cover: "images/projects/hideaway-residence.jpg",
     images: [
-      "images/placeholders/project-02-1.svg",
-      "images/placeholders/project-02-2.svg",
-      "images/placeholders/project-02-3.svg"
+      "images/projects/hideaway-residence.jpg"
     ],
     description: ""
   },
@@ -130,11 +124,9 @@ window.PROJECTS = [
     location: "",
     year: "",
     type: "Residential",
-    cover: "images/placeholders/project-06-1.svg",
+    cover: "images/projects/silverleaf-residence.jpg",
     images: [
-      "images/placeholders/project-06-1.svg",
-      "images/placeholders/project-06-2.svg",
-      "images/placeholders/project-06-3.svg"
+      "images/projects/silverleaf-residence.jpg"
     ],
     description: ""
   }

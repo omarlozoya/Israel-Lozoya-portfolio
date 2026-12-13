@@ -35,6 +35,10 @@
   }
 
   document.title = project.title + " | Israel J. Lozoya";
+  if (project.footnote) {
+    var note = document.querySelector(".footer-note");
+    if (note) note.textContent = project.footnote;
+  }
 
   // ---------- Full-screen main image, title in the bottom-right corner ----------
 
@@ -68,24 +72,42 @@
 
   // ---------- + PLANS / + RENDERINGS / + VIDEO ----------
 
-  var sections = el("div", "media-sections");
-  [
+  var KINDS = [
     { key: "plans", label: "Plans" },
     { key: "renderings", label: "Renderings" },
     { key: "video", label: "Video" }
-  ].forEach(function (s) {
-    var items = media[s.key];
-    if (!items || !items.length) return;   // nothing to show yet: leave it out
-    sections.appendChild(makeSection(s, items));
+  ];
+  var sections = el("div", "media-sections");
+  addSections(sections, media, "", "");
+
+  // A project that is two projects in one: each group gets a title and its own sections.
+  var groupMedia = {};
+  (media.groups || []).forEach(function (g) { groupMedia[g.key] = g; });
+  (project.groups || []).forEach(function (g) {
+    var gm = groupMedia[g.key];
+    if (!gm) return;
+    var block = el("section", "media-group");
+    block.appendChild(el("h3", "media-group-title", g.title));
+    addSections(block, gm, g.key + "-", g.title + " ");
+    if (block.children.length > 1) sections.appendChild(block);
   });
   if (sections.children.length) main.appendChild(sections);
+
+  function addSections(parent, source, idPrefix, namePrefix) {
+    KINDS.forEach(function (k) {
+      var items = source[k.key];
+      if (!items || !items.length) return;   // nothing to show yet: leave it out
+      var s = { key: k.key, label: k.label, id: "panel-" + idPrefix + k.key, name: namePrefix + k.label };
+      parent.appendChild(makeSection(s, items));
+    });
+  }
 
   var back = el("a", "back back--bottom", "← All work");
   back.href = "./";
   main.appendChild(back);
 
   function makeSection(s, items) {
-    var id = "panel-" + s.key;
+    var id = s.id;
     var wrap = el("section", "media-section media-section--" + s.key);
     var button = el("button", "media-toggle");
     button.type = "button";
@@ -131,7 +153,7 @@
     node.tabIndex = 0;
     node.setAttribute("role", "region");
     node.setAttribute("aria-roledescription", "carousel");
-    node.setAttribute("aria-label", project.title + " " + s.label.toLowerCase());
+    node.setAttribute("aria-label", project.title + " " + s.name.toLowerCase());
 
     var stage = el("div", "viewer-stage");
     var media;
@@ -175,7 +197,7 @@
         media.classList.add("is-loading");
         media.onload = function () { media.classList.remove("is-loading"); };
         media.src = item;
-        media.alt = project.title + ", " + s.label.toLowerCase() + " " + (index + 1) + " of " + items.length;
+        media.alt = project.title + ", " + s.name.toLowerCase() + " " + (index + 1) + " of " + items.length;
         // Fetch the images on either side so the arrows feel instant.
         [index + 1, index - 1].forEach(function (j) {
           var k = (j + items.length) % items.length;

@@ -28,6 +28,62 @@ window.PROJECT_MEDIA = {
       }
     ]
   },
+  "miralina-resort" : {
+    "groups" : [
+      {
+        "key" : "katsuya",
+        "plans" : [
+          "images/projects/miralina-resort/katsuya/plans/001.jpg",
+          "images/projects/miralina-resort/katsuya/plans/002.jpg",
+          "images/projects/miralina-resort/katsuya/plans/003.jpg",
+          "images/projects/miralina-resort/katsuya/plans/004.jpg",
+          "images/projects/miralina-resort/katsuya/plans/005.jpg",
+          "images/projects/miralina-resort/katsuya/plans/006.jpg",
+          "images/projects/miralina-resort/katsuya/plans/007.jpg",
+          "images/projects/miralina-resort/katsuya/plans/008.jpg"
+        ],
+        "renderings" : [
+          "images/projects/miralina-resort/katsuya/renderings/001.jpg",
+          "images/projects/miralina-resort/katsuya/renderings/002.jpg",
+          "images/projects/miralina-resort/katsuya/renderings/003.jpg",
+          "images/projects/miralina-resort/katsuya/renderings/004.jpg",
+          "images/projects/miralina-resort/katsuya/renderings/005.jpg",
+          "images/projects/miralina-resort/katsuya/renderings/006.jpg"
+        ]
+      },
+      {
+        "key" : "residences",
+        "plans" : [
+          "images/projects/miralina-resort/residences/plans/001.jpg",
+          "images/projects/miralina-resort/residences/plans/002.jpg",
+          "images/projects/miralina-resort/residences/plans/003.jpg",
+          "images/projects/miralina-resort/residences/plans/004.jpg",
+          "images/projects/miralina-resort/residences/plans/005.jpg",
+          "images/projects/miralina-resort/residences/plans/006.jpg",
+          "images/projects/miralina-resort/residences/plans/007.jpg",
+          "images/projects/miralina-resort/residences/plans/008.jpg",
+          "images/projects/miralina-resort/residences/plans/009.jpg",
+          "images/projects/miralina-resort/residences/plans/010.jpg",
+          "images/projects/miralina-resort/residences/plans/011.jpg",
+          "images/projects/miralina-resort/residences/plans/012.jpg",
+          "images/projects/miralina-resort/residences/plans/013.jpg",
+          "images/projects/miralina-resort/residences/plans/014.jpg"
+        ],
+        "renderings" : [
+          "images/projects/miralina-resort/residences/renderings/001.jpg",
+          "images/projects/miralina-resort/residences/renderings/002.jpg",
+          "images/projects/miralina-resort/residences/renderings/003.jpg",
+          "images/projects/miralina-resort/residences/renderings/004.jpg",
+          "images/projects/miralina-resort/residences/renderings/005.jpg",
+          "images/projects/miralina-resort/residences/renderings/006.jpg",
+          "images/projects/miralina-resort/residences/renderings/007.jpg",
+          "images/projects/miralina-resort/residences/renderings/008.jpg",
+          "images/projects/miralina-resort/residences/renderings/009.jpg",
+          "images/projects/miralina-resort/residences/renderings/010.jpg"
+        ]
+      }
+    ]
+  },
   "sunlit-crest-residence" : {
     "plans" : [
       "images/projects/sunlit-crest-residence/plans/001.jpg",

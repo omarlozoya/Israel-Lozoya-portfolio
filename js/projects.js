@@ -27,6 +27,11 @@
  *            home page but it can't be opened yet
  *  team, credits: optional. Leave them out to show the usual
  *            "Israel J. Lozoya and PHX Architecture members" / "Israel J. Lozoya"
+ *  groups:   optional, for a project that is two projects in one. Each
+ *            { key, title } is a subfolder of Plans/ and Renderings/ (key is
+ *            the folder name in lowercase-with-dashes); the page shows each
+ *            title with its own + Plans and + Renderings, in this order.
+ *  footnote: optional. Replaces the copyright note at the bottom of the page.
  *
  *  The PLANS, RENDERINGS and VIDEO on each project page come from
  *  js/media.js, which tools/build-media.swift makes (see README).
@@ -40,7 +45,14 @@ window.PROJECTS = [
     tier: 1,
     location: "Paradise Valley, AZ",
     type: "Hospitality",
-    ready: false,
+    ready: true,
+    team: "Israel J. Lozoya and PHX Architecture member",
+    credits: "Saguez & Dash",
+    groups: [
+      { key: "katsuya", title: "Katsuya Restaurant" },
+      { key: "residences", title: "Residences" }
+    ],
+    footnote: "*All professional work displayed on this project was produced during my ongoing employment at PHX ARCHITECTURE and by Saguez & Dash. Copyrights and ownership of all architectural designs, renderings and or videos remain with PHX ARCHITECTURE, Saguez & Dash, and their clients.",
     cover: "images/projects/miralina-resort.jpg"
   },
   {

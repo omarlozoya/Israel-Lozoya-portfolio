@@ -8,7 +8,9 @@
 //                Plans/        PDFs (every page becomes one image) or images
 //                Renderings/   images, or PDFs (every page becomes one image)
 //                any .mp4 / .mov anywhere in the project folder -> VIDEO
-// and writes images/projects/<project-slug>/plans|renderings|video/ plus
+//            Plans/<Group>/, Renderings/<Group>/  the same, split into groups
+//                (two buildings in one project); name each group in js/projects.js
+// and writes images/projects/<project-slug>/[<group>/]plans|renderings|video/ plus
 // js/media.js, the list of files the project pages show.
 //
 // The original folder is not uploaded to GitHub (see .gitignore): it is too big
@@ -42,10 +44,13 @@ let skipNames: Set<String> = [
 //              (cuts off a sheet's title block on the right edge)
 //   cover:     white boxes painted over private text (a lot number, say),
 //              each [x, y, width, height] as fractions of the finished
-//              image, measured from its top-left corner
+//              image, measured from its top-left corner; a 5th number
+//              limits the box to that page of a PDF (1 = first page)
+//   order:     files are used in name order; a lower number moves one
+//              ahead of the rest of its section (default 0)
 //   start/end: trim a video, in seconds
 struct Adjust {
-  var skip = false; var keepLeft = 1.0; var cover: [[Double]] = []
+  var skip = false; var keepLeft = 1.0; var cover: [[Double]] = []; var order = 0
   var start: Double? = nil; var end: Double? = nil
 }
 let adjustments: [String: Adjust] = [
@@ -53,6 +58,47 @@ let adjustments: [String: Adjust] = [
   "23141 - A6.2 ELEVATIONS.pdf": Adjust(skip: true),
   "Rear View.png": Adjust(skip: true),
   "23141 - Hideaway Residence - DD Animation.mp4": Adjust(start: 5, end: 80),
+  // Miralina: page 1 site data (address, parcel number, as already blanked on
+  // the Residences sheet) and a clipped red markup at the right edge.
+  "Katsuya_Plans.pdf": Adjust(cover: [[0.8625, 0.0389, 0.1300, 0.1625, 1],
+                                      [0.9790, 0.6970, 0.0210, 0.0220],
+                                      // pieces of the cropped title block at the right edge
+                                      [0.9704, 0.9285, 0.0242, 0.0366, 2],
+                                      [0.9704, 0.9285, 0.0242, 0.0366, 3],
+                                      [0.9921, 0.016, 0.0079, 0.1144],
+                                      [0.9921, 0.1688, 0.0079, 0.02, 1],
+                                      [0.9921, 0.1688, 0.0079, 0.02, 2],
+                                      [0.9921, 0.1688, 0.0079, 0.02, 3],
+                                      [0.9921, 0.1688, 0.0079, 0.02, 4],
+                                      [0.9921, 0.1688, 0.0079, 0.02, 5],
+                                      [0.9921, 0.1688, 0.0079, 0.02, 6],
+                                      [0.9967, 0.1688, 0.0033, 0.0069, 7],
+                                      [0.9967, 0.1688, 0.0033, 0.0069, 8]]),
+  "Residences_Plans.pdf": Adjust(cover: [ // pieces of the cropped title block at the right edge
+                                      [0.9858, 0.9133, 0.0142, 0.0661, 2],
+                                      [0.9733, 0.9259, 0.0267, 0.0546, 3],
+                                      [0.9733, 0.9259, 0.0267, 0.0546, 4],
+                                      [0.9733, 0.9259, 0.0267, 0.0546, 5],
+                                      [0.9733, 0.9259, 0.0267, 0.0546, 6],
+                                      [0.9733, 0.9259, 0.0267, 0.0546, 7],
+                                      [0.9733, 0.9259, 0.0267, 0.0546, 8],
+                                      [0.9958, 0.0161, 0.0042, 0.1895],
+                                      [0.9958, 0.6433, 0.0042, 0.3446, 1],
+                                      [0.995, 0.6433, 0.005, 0.3446, 2],
+                                      [0.995, 0.6433, 0.005, 0.3446, 3],
+                                      [0.995, 0.6433, 0.005, 0.3446, 4],
+                                      [0.995, 0.6433, 0.005, 0.3446, 5],
+                                      [0.995, 0.6433, 0.005, 0.3446, 6],
+                                      [0.995, 0.6433, 0.005, 0.3446, 7],
+                                      [0.995, 0.6433, 0.005, 0.3446, 8],
+                                      [0.995, 0.6433, 0.005, 0.3446, 9],
+                                      [0.995, 0.6433, 0.005, 0.3446, 10],
+                                      [0.995, 0.6433, 0.005, 0.3446, 11],
+                                      [0.995, 0.6433, 0.005, 0.3446, 12],
+                                      [0.995, 0.6433, 0.005, 0.3446, 13],
+                                      [0.995, 0.6433, 0.005, 0.3446, 14]]),
+  // Miralina: the main Residences renderings go before the pool ones.
+  "Residences_Renderings.pdf": Adjust(order: -1),
   // Sunlit Crest: hide the lot number and the exact lot area.
   "24131 - A1.2 ENLARGED SITE PLAN-A1.2.pdf": Adjust(cover: [[0.4883, 0.3830, 0.0317, 0.0146]]),
   "24131 - A2.4 MAIN LEVEL NOTED FLOOR PLAN-A2.4.pdf": Adjust(cover: [[0.7850, 0.9155, 0.0942, 0.0184]]),
@@ -92,7 +138,7 @@ func files(under dir: String) -> [String] {
 func ext(_ path: String) -> String { (path as NSString).pathExtension.lowercased() }
 
 /// Draws `image` onto a white canvas no bigger than maxEdge and saves it as a JPEG.
-func writeJPEG(_ original: CGImage, to path: String, adjust a: Adjust = Adjust()) {
+func writeJPEG(_ original: CGImage, to path: String, adjust a: Adjust = Adjust(), page: Int = 1) {
   let keepLeft = a.keepLeft
   var image = original
   if keepLeft < 1.0, let cut = original.cropping(to: CGRect(x: 0, y: 0,
@@ -107,7 +153,7 @@ func writeJPEG(_ original: CGImage, to path: String, adjust a: Adjust = Adjust()
   ctx.fill(CGRect(x: 0, y: 0, width: tw, height: th))
   ctx.interpolationQuality = .high
   ctx.draw(image, in: CGRect(x: 0, y: 0, width: tw, height: th))
-  for r in a.cover where r.count == 4 {  // CG measures y from the bottom
+  for r in a.cover where r.count == 4 || (r.count == 5 && Int(r[4]) == page) {  // CG measures y from the bottom
     ctx.fill(CGRect(x: r[0] * Double(tw), y: (1 - r[1] - r[3]) * Double(th),
                     width: r[2] * Double(tw), height: r[3] * Double(th)))
   }
@@ -142,7 +188,7 @@ func convert(_ src: String, into dir: String, startingAt n: inout Int, web: Stri
         var rect = NSRect(origin: .zero, size: thumb.size)
         if let cg = thumb.cgImage(forProposedRect: &rect, context: nil, hints: nil) {
           let (file, url) = nextName()
-          writeJPEG(cg, to: file, adjust: adjust(src))
+          writeJPEG(cg, to: file, adjust: adjust(src), page: i + 1)
           made.append(url)
         }
       }
@@ -233,19 +279,38 @@ for folder in projects {
   var entry: [String: Any] = [:]
   let all = files(under: projectDir).filter { !adjust($0).skip }
 
-  for section in ["plans", "renderings"] {
-    let out = "\(outputRoot)/\(slug)/\(section)"
-    try? fm.removeItem(atPath: out)
-    try? fm.createDirectory(atPath: out, withIntermediateDirectories: true)
-    let prefix = (projectDir as NSString).appendingPathComponent(section == "plans" ? "Plans" : "Renderings") + "/"
-    var n = 0
-    var list: [String] = []
-    for f in all where f.hasPrefix(prefix) && (ext(f) == "pdf" || imageExts.contains(ext(f))) {
-      list += convert(f, into: out, startingAt: &n, web: out)
-    }
-    if list.isEmpty { try? fm.removeItem(atPath: out) } else { entry[section] = list }
-    print("  \(section): \(list.count) image(s)")
+  // Start clean (videos are kept: see --video).
+  let projectOut = "\(outputRoot)/\(slug)"
+  for old in (try? fm.contentsOfDirectory(atPath: projectOut)) ?? [] where old != "video" {
+    try? fm.removeItem(atPath: (projectOut as NSString).appendingPathComponent(old))
   }
+
+  // Plans/<Group>/ and Renderings/<Group>/ subfolders split a project into
+  // groups (Miralina: Katsuya and Residences), each with its own plans and
+  // renderings. Files straight inside Plans/ or Renderings/ are not grouped.
+  var groups: [String: [String: Any]] = [:]
+  for section in ["plans", "renderings"] {
+    let sectionDir = (projectDir as NSString).appendingPathComponent(section == "plans" ? "Plans" : "Renderings")
+    var byGroup: [String: [String]] = [:]
+    for f in all where f.hasPrefix(sectionDir + "/") && (ext(f) == "pdf" || imageExts.contains(ext(f))) {
+      let parts = String(f.dropFirst(sectionDir.count + 1)).split(separator: "/")
+      byGroup[parts.count > 1 ? slugify(String(parts[0])) : "", default: []].append(f)
+    }
+    for (group, sources) in byGroup.sorted(by: { $0.key < $1.key }) {
+      let out = group.isEmpty ? "\(projectOut)/\(section)" : "\(projectOut)/\(group)/\(section)"
+      try? fm.createDirectory(atPath: out, withIntermediateDirectories: true)
+      var n = 0
+      var list: [String] = []
+      let ordered = sources.enumerated().sorted {
+        (adjust($0.element).order, $0.offset) < (adjust($1.element).order, $1.offset)
+      }.map { $0.element }
+      for f in ordered { list += convert(f, into: out, startingAt: &n, web: out) }
+      print("  \(group.isEmpty ? "" : group + " ")\(section): \(list.count) image(s)")
+      if list.isEmpty { continue }
+      if group.isEmpty { entry[section] = list } else { groups[group, default: ["key": group]][section] = list }
+    }
+  }
+  if !groups.isEmpty { entry["groups"] = groups.keys.sorted().map { groups[$0]! } }
 
   let videoOut = "\(outputRoot)/\(slug)/video"
   var videos: [[String: String]] = []

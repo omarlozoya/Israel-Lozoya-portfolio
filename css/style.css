@@ -373,6 +373,18 @@ a.contact-item:focus-visible { color: var(--black); text-decoration: underline; 
   cursor: pointer;
 }
 
+.media-group + .media-group,
+.media-sections > .media-section + .media-group { margin-top: clamp(24px, 4vh, 40px); }
+
+.media-group-title {
+  margin: 0 0 4px;
+  font-family: var(--font);
+  font-size: clamp(1rem, 1.6vw, 1.2rem);
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
 .media-sign {
   display: inline-block;
   width: .8em;

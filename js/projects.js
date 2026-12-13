@@ -58,7 +58,8 @@ window.PROJECTS = [
     tier: 2,
     location: "Cave Creek, AZ",
     type: "Residential",
-    ready: false,
+    ready: true,
+    team: "Israel J. Lozoya and PHX Architecture member",
     cover: "images/projects/sunlit-crest-residence.jpg"
   },
   {

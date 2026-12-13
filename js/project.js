@@ -53,7 +53,8 @@
     ["Project Type", project.type],
     ["Location", project.location],
     ["Team", project.team || DEFAULT_TEAM],
-    ["Renderings and Video", project.credits || DEFAULT_CREDITS]
+    [media.video && media.video.length ? "Renderings and Video" : "Renderings",
+      project.credits || DEFAULT_CREDITS]
   ].forEach(function (row) {
     if (!row[1]) return;
     var line = el("div", "hero-fact");

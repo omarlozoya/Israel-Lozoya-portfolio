@@ -40,13 +40,23 @@ let skipNames: Set<String> = [
 //   skip:      leave the file out
 //   keepLeft:  keep only this fraction of the width, from the left
 //              (cuts off a sheet's title block on the right edge)
+//   cover:     white boxes painted over private text (a lot number, say),
+//              each [x, y, width, height] as fractions of the finished
+//              image, measured from its top-left corner
 //   start/end: trim a video, in seconds
-struct Adjust { var skip = false; var keepLeft = 1.0; var start: Double? = nil; var end: Double? = nil }
+struct Adjust {
+  var skip = false; var keepLeft = 1.0; var cover: [[Double]] = []
+  var start: Double? = nil; var end: Double? = nil
+}
 let adjustments: [String: Adjust] = [
   // Hideaway: last sheet left out; aerial view shows the neighborhood.
   "23141 - A6.2 ELEVATIONS.pdf": Adjust(skip: true),
   "Rear View.png": Adjust(skip: true),
   "23141 - Hideaway Residence - DD Animation.mp4": Adjust(start: 5, end: 80),
+  // Sunlit Crest: hide the lot number and the exact lot area.
+  "24131 - A1.2 ENLARGED SITE PLAN-A1.2.pdf": Adjust(cover: [[0.4883, 0.3830, 0.0317, 0.0146]]),
+  "24131 - A2.4 MAIN LEVEL NOTED FLOOR PLAN-A2.4.pdf": Adjust(cover: [[0.7850, 0.9155, 0.0942, 0.0184]]),
+  "24131 - A2.5 LOWER LEVEL NOTED FLOOR PLAN-A2.5.pdf": Adjust(cover: [[0.7850, 0.9155, 0.0942, 0.0184]]),
 ]
 func adjust(_ path: String) -> Adjust { adjustments[(path as NSString).lastPathComponent] ?? Adjust() }
 
@@ -82,7 +92,8 @@ func files(under dir: String) -> [String] {
 func ext(_ path: String) -> String { (path as NSString).pathExtension.lowercased() }
 
 /// Draws `image` onto a white canvas no bigger than maxEdge and saves it as a JPEG.
-func writeJPEG(_ original: CGImage, to path: String, keepLeft: Double = 1.0) {
+func writeJPEG(_ original: CGImage, to path: String, adjust a: Adjust = Adjust()) {
+  let keepLeft = a.keepLeft
   var image = original
   if keepLeft < 1.0, let cut = original.cropping(to: CGRect(x: 0, y: 0,
       width: Int(Double(original.width) * keepLeft), height: original.height)) { image = cut }
@@ -96,6 +107,10 @@ func writeJPEG(_ original: CGImage, to path: String, keepLeft: Double = 1.0) {
   ctx.fill(CGRect(x: 0, y: 0, width: tw, height: th))
   ctx.interpolationQuality = .high
   ctx.draw(image, in: CGRect(x: 0, y: 0, width: tw, height: th))
+  for r in a.cover where r.count == 4 {  // CG measures y from the bottom
+    ctx.fill(CGRect(x: r[0] * Double(tw), y: (1 - r[1] - r[3]) * Double(th),
+                    width: r[2] * Double(tw), height: r[3] * Double(th)))
+  }
   guard let flat = ctx.makeImage(),
         let dest = CGImageDestinationCreateWithURL(URL(fileURLWithPath: path) as CFURL,
                                                    UTType.jpeg.identifier as CFString, 1, nil) else { return }
@@ -127,7 +142,7 @@ func convert(_ src: String, into dir: String, startingAt n: inout Int, web: Stri
         var rect = NSRect(origin: .zero, size: thumb.size)
         if let cg = thumb.cgImage(forProposedRect: &rect, context: nil, hints: nil) {
           let (file, url) = nextName()
-          writeJPEG(cg, to: file, keepLeft: adjust(src).keepLeft)
+          writeJPEG(cg, to: file, adjust: adjust(src))
           made.append(url)
         }
       }
@@ -143,7 +158,7 @@ func convert(_ src: String, into dir: String, startingAt n: inout Int, web: Stri
     ] as CFDictionary
     if let cg = CGImageSourceCreateThumbnailAtIndex(source, 0, thumbOpts) {
       let (file, url) = nextName()
-      writeJPEG(cg, to: file, keepLeft: adjust(src).keepLeft)
+      writeJPEG(cg, to: file, adjust: adjust(src))
       made.append(url)
     }
   }

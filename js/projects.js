@@ -116,7 +116,9 @@ window.PROJECTS = [
     tier: 3,
     location: "Scottsdale, AZ",
     type: "Residential",
-    ready: false,
+    ready: true,
+    team: "Israel J. Lozoya and PHX Architecture members",
+    credits: "Israel J. Lozoya and PHX Architecture members",
     cover: "images/projects/silverleaf-residence.jpg"
   }
 ];

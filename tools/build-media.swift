@@ -48,9 +48,11 @@ let skipNames: Set<String> = [
 //              limits the box to that page of a PDF (1 = first page)
 //   order:     files are used in name order; a lower number moves one
 //              ahead of the rest of its section (default 0)
+//   pages:     only these pages of a PDF (1 = first page); default all
 //   start/end: trim a video, in seconds
 struct Adjust {
   var skip = false; var keepLeft = 1.0; var cover: [[Double]] = []; var order = 0
+  var pages: [Int]? = nil
   var start: Double? = nil; var end: Double? = nil
 }
 let adjustments: [String: Adjust] = [
@@ -103,6 +105,14 @@ let adjustments: [String: Adjust] = [
   "24131 - A1.2 ENLARGED SITE PLAN-A1.2.pdf": Adjust(cover: [[0.4883, 0.3830, 0.0317, 0.0146]]),
   "24131 - A2.4 MAIN LEVEL NOTED FLOOR PLAN-A2.4.pdf": Adjust(cover: [[0.7850, 0.9155, 0.0942, 0.0184]]),
   "24131 - A2.5 LOWER LEVEL NOTED FLOOR PLAN-A2.5.pdf": Adjust(cover: [[0.7850, 0.9155, 0.0942, 0.0184]]),
+  // Silverleaf: hide the lot number and title-block slivers on the sheets;
+  // from the older full set keep only the sheets not exported on their own
+  // (A1.3 roof over topo, A5.3, A5.4) and hide its title block (client name,
+  // address, lot).
+  "01_Site Plan.pdf": Adjust(cover: [[0.7453, 0.1936, 0.0325, 0.0121]]),
+  "02_Main Level.pdf": Adjust(cover: [[0.9917, 0, 0.0083, 1]]),
+  "05_Roof Plan and Elevationspdf.pdf": Adjust(cover: [[0.9917, 0, 0.0083, 1]]),
+  "06_Full Plan Set.pdf": Adjust(cover: [[0.92, 0, 0.08, 1]], pages: [2, 9, 10]),
 ]
 func adjust(_ path: String) -> Adjust { adjustments[(path as NSString).lastPathComponent] ?? Adjust() }
 
@@ -178,6 +188,7 @@ func convert(_ src: String, into dir: String, startingAt n: inout Int, web: Stri
     }
     for i in 0..<doc.pageCount {
       autoreleasepool {
+        if let keep = adjust(src).pages, !keep.contains(i + 1) { return }
         guard let page = doc.page(at: i) else { return }
         let box = page.bounds(for: .cropBox)
         let rotated = page.rotation % 180 != 0

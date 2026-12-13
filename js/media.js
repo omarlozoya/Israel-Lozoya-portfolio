@@ -84,6 +84,32 @@ window.PROJECT_MEDIA = {
       }
     ]
   },
+  "silverleaf-residence" : {
+    "plans" : [
+      "images/projects/silverleaf-residence/plans/001.jpg",
+      "images/projects/silverleaf-residence/plans/002.jpg",
+      "images/projects/silverleaf-residence/plans/003.jpg",
+      "images/projects/silverleaf-residence/plans/004.jpg",
+      "images/projects/silverleaf-residence/plans/005.jpg",
+      "images/projects/silverleaf-residence/plans/006.jpg",
+      "images/projects/silverleaf-residence/plans/007.jpg",
+      "images/projects/silverleaf-residence/plans/008.jpg",
+      "images/projects/silverleaf-residence/plans/009.jpg",
+      "images/projects/silverleaf-residence/plans/010.jpg"
+    ],
+    "renderings" : [
+      "images/projects/silverleaf-residence/renderings/001.jpg",
+      "images/projects/silverleaf-residence/renderings/002.jpg",
+      "images/projects/silverleaf-residence/renderings/003.jpg",
+      "images/projects/silverleaf-residence/renderings/004.jpg",
+      "images/projects/silverleaf-residence/renderings/005.jpg",
+      "images/projects/silverleaf-residence/renderings/006.jpg",
+      "images/projects/silverleaf-residence/renderings/007.jpg",
+      "images/projects/silverleaf-residence/renderings/008.jpg",
+      "images/projects/silverleaf-residence/renderings/009.jpg",
+      "images/projects/silverleaf-residence/renderings/010.jpg"
+    ]
+  },
   "sunlit-crest-residence" : {
     "plans" : [
       "images/projects/sunlit-crest-residence/plans/001.jpg",

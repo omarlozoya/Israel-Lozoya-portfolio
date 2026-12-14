@@ -195,7 +195,11 @@
         media.src = item.src;
       } else {
         media.classList.add("is-loading");
-        media.onload = function () { media.classList.remove("is-loading"); };
+        media.onload = function () {
+          media.classList.remove("is-loading");
+          // A panorama would be cropped to a thin slice: show it whole instead.
+          media.classList.toggle("is-wide", media.naturalWidth > media.naturalHeight * 2.5);
+        };
         media.src = item;
         media.alt = project.title + ", " + s.name.toLowerCase() + " " + (index + 1) + " of " + items.length;
         // Fetch the images on either side so the arrows feel instant.

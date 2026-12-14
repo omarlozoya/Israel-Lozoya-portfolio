@@ -42,6 +42,7 @@ let skipNames: Set<String> = [
 //   skip:      leave the file out
 //   keepLeft:  keep only this fraction of the width, from the left
 //              (cuts off a sheet's title block on the right edge)
+//   trimTop:   cut off this fraction of the height, from the top (extra sky)
 //   cover:     white boxes painted over private text (a lot number, say),
 //              each [x, y, width, height] as fractions of the finished
 //              image, measured from its top-left corner; a 5th number
@@ -51,7 +52,7 @@ let skipNames: Set<String> = [
 //   pages:     only these pages of a PDF (1 = first page); default all
 //   start/end: trim a video, in seconds
 struct Adjust {
-  var skip = false; var keepLeft = 1.0; var cover: [[Double]] = []; var order = 0
+  var skip = false; var keepLeft = 1.0; var trimTop = 0.0; var cover: [[Double]] = []; var order = 0
   var pages: [Int]? = nil
   var start: Double? = nil; var end: Double? = nil
 }
@@ -113,6 +114,9 @@ let adjustments: [String: Adjust] = [
   "02_Main Level.pdf": Adjust(cover: [[0.9917, 0, 0.0083, 1]]),
   "05_Roof Plan and Elevationspdf.pdf": Adjust(cover: [[0.9917, 0, 0.0083, 1]]),
   "06_Full Plan Set.pdf": Adjust(cover: [[0.92, 0, 0.08, 1]], pages: [2, 9, 10]),
+  // Wingspan: two very wide panoramas; trim the empty top half of the sky.
+  "Overall 1.jpg": Adjust(trimTop: 0.5),
+  "Overall 2.jpg": Adjust(trimTop: 0.5),
 ]
 func adjust(_ path: String) -> Adjust { adjustments[(path as NSString).lastPathComponent] ?? Adjust() }
 
@@ -153,6 +157,10 @@ func writeJPEG(_ original: CGImage, to path: String, adjust a: Adjust = Adjust()
   var image = original
   if keepLeft < 1.0, let cut = original.cropping(to: CGRect(x: 0, y: 0,
       width: Int(Double(original.width) * keepLeft), height: original.height)) { image = cut }
+  if a.trimTop > 0 {
+    let top = Int(Double(image.height) * a.trimTop)   // CGImage crops measure y from the top
+    if let cut = image.cropping(to: CGRect(x: 0, y: top, width: image.width, height: image.height - top)) { image = cut }
+  }
   let w = image.width, h = image.height
   let scale = min(1.0, Double(maxEdge) / Double(max(w, h)))
   let tw = max(1, Int((Double(w) * scale).rounded())), th = max(1, Int((Double(h) * scale).rounded()))

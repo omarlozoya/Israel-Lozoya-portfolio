@@ -133,5 +133,22 @@ window.PROJECT_MEDIA = {
       "images/projects/sunlit-crest-residence/renderings/009.jpg",
       "images/projects/sunlit-crest-residence/renderings/010.jpg"
     ]
+  },
+  "wingspan" : {
+    "plans" : [
+      "images/projects/wingspan/plans/001.jpg"
+    ],
+    "renderings" : [
+      "images/projects/wingspan/renderings/001.jpg",
+      "images/projects/wingspan/renderings/002.jpg",
+      "images/projects/wingspan/renderings/003.jpg",
+      "images/projects/wingspan/renderings/004.jpg",
+      "images/projects/wingspan/renderings/005.jpg",
+      "images/projects/wingspan/renderings/006.jpg",
+      "images/projects/wingspan/renderings/007.jpg",
+      "images/projects/wingspan/renderings/008.jpg",
+      "images/projects/wingspan/renderings/009.jpg",
+      "images/projects/wingspan/renderings/010.jpg"
+    ]
   }
 };

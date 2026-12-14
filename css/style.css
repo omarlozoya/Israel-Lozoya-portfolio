@@ -442,6 +442,7 @@ video.viewer-media { background: #000; }
 /* Plans: square corners. Renderings: fill the whole box. */
 .media-section--plans .viewer-stage { border-radius: 0; }
 .media-section--renderings .viewer-media { object-fit: cover; }
+.media-section--renderings .viewer-media.is-wide { object-fit: contain; }
 .viewer-media.is-loading { opacity: .35; }
 
 .viewer:focus-visible .viewer-stage { box-shadow: 0 0 0 2px var(--black); }

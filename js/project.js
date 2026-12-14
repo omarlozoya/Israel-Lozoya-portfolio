@@ -57,7 +57,7 @@
     ["Project Type", project.type],
     ["Location", project.location],
     ["Team", project.team || DEFAULT_TEAM],
-    [media.video && media.video.length ? "Renderings and Video" : "Renderings",
+    [media.video && media.video.length && !project.videoNotCredited ? "Renderings and Video" : "Renderings",
       project.credits || DEFAULT_CREDITS]
   ].forEach(function (row) {
     if (!row[1]) return;
@@ -70,11 +70,13 @@
   hero.appendChild(caption);
   main.appendChild(hero);
 
-  // ---------- + PLANS / + RENDERINGS / + VIDEO ----------
+  // ---------- + PLANS / + RENDERINGS / + CONSTRUCTION / + PROJECT COMPLETION / + VIDEO ----------
 
   var KINDS = [
     { key: "plans", label: "Plans" },
     { key: "renderings", label: "Renderings" },
+    { key: "construction", label: "Construction" },
+    { key: "completion", label: "Project Completion" },
     { key: "video", label: "Video" }
   ];
   var sections = el("div", "media-sections");

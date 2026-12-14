@@ -27,6 +27,8 @@
  *            home page but it can't be opened yet
  *  team, credits: optional. Leave them out to show the usual
  *            "Israel J. Lozoya and PHX Architecture members" / "Israel J. Lozoya"
+ *  videoNotCredited: optional. true shows "Renderings" instead of
+ *            "Renderings and Video" (a video of the finished building, say)
  *  groups:   optional, for a project that is two projects in one. Each
  *            { key, title } is a subfolder of Plans/ and Renderings/ (key is
  *            the folder name in lowercase-with-dashes); the page shows each
@@ -61,7 +63,11 @@ window.PROJECTS = [
     tier: 1,
     location: "Phoenix, AZ",
     type: "Multifamily",
-    ready: false,
+    ready: true,
+    team: "Israel J. Lozoya and Moderna Architects member",
+    credits: "Israel J. Lozoya",
+    videoNotCredited: true,
+    footnote: "*All professional work displayed on this project was produced during my past employment at Moderna Architects. Copyrights and ownership of all architectural designs, renderings and or videos remain with Moderna Architects and their clients.",
     cover: "images/projects/arcadia-32.jpg"
   },
   {

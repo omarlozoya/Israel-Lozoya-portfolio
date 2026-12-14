@@ -1,6 +1,65 @@
 // Made by tools/build-media.swift: do not edit by hand.
 // The plans, renderings and videos shown on each project page.
 window.PROJECT_MEDIA = {
+  "arcadia-32" : {
+    "completion" : [
+      "images/projects/arcadia-32/completion/001.jpg",
+      "images/projects/arcadia-32/completion/002.jpg",
+      "images/projects/arcadia-32/completion/003.jpg",
+      "images/projects/arcadia-32/completion/004.jpg",
+      "images/projects/arcadia-32/completion/005.jpg",
+      "images/projects/arcadia-32/completion/006.jpg",
+      "images/projects/arcadia-32/completion/007.jpg",
+      "images/projects/arcadia-32/completion/008.jpg",
+      "images/projects/arcadia-32/completion/009.jpg",
+      "images/projects/arcadia-32/completion/010.jpg",
+      "images/projects/arcadia-32/completion/011.jpg",
+      "images/projects/arcadia-32/completion/012.jpg",
+      "images/projects/arcadia-32/completion/013.jpg",
+      "images/projects/arcadia-32/completion/014.jpg"
+    ],
+    "construction" : [
+      "images/projects/arcadia-32/construction/001.jpg",
+      "images/projects/arcadia-32/construction/002.jpg",
+      "images/projects/arcadia-32/construction/003.jpg",
+      "images/projects/arcadia-32/construction/004.jpg",
+      "images/projects/arcadia-32/construction/005.jpg",
+      "images/projects/arcadia-32/construction/006.jpg",
+      "images/projects/arcadia-32/construction/007.jpg",
+      "images/projects/arcadia-32/construction/008.jpg",
+      "images/projects/arcadia-32/construction/009.jpg",
+      "images/projects/arcadia-32/construction/010.jpg"
+    ],
+    "plans" : [
+      "images/projects/arcadia-32/plans/001.jpg",
+      "images/projects/arcadia-32/plans/002.jpg",
+      "images/projects/arcadia-32/plans/003.jpg",
+      "images/projects/arcadia-32/plans/004.jpg",
+      "images/projects/arcadia-32/plans/005.jpg",
+      "images/projects/arcadia-32/plans/006.jpg",
+      "images/projects/arcadia-32/plans/007.jpg",
+      "images/projects/arcadia-32/plans/008.jpg",
+      "images/projects/arcadia-32/plans/009.jpg",
+      "images/projects/arcadia-32/plans/010.jpg",
+      "images/projects/arcadia-32/plans/011.jpg",
+      "images/projects/arcadia-32/plans/012.jpg",
+      "images/projects/arcadia-32/plans/013.jpg",
+      "images/projects/arcadia-32/plans/014.jpg",
+      "images/projects/arcadia-32/plans/015.jpg"
+    ],
+    "renderings" : [
+      "images/projects/arcadia-32/renderings/001.jpg",
+      "images/projects/arcadia-32/renderings/002.jpg",
+      "images/projects/arcadia-32/renderings/003.jpg",
+      "images/projects/arcadia-32/renderings/004.jpg"
+    ],
+    "video" : [
+      {
+        "poster" : "images/projects/arcadia-32/video/001.jpg",
+        "src" : "images/projects/arcadia-32/video/001.mp4"
+      }
+    ]
+  },
   "hideaway-residence" : {
     "plans" : [
       "images/projects/hideaway-residence/plans/001.jpg",

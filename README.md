@@ -35,15 +35,16 @@ To change a cover, put the file in `images/projects/` and change that project's 
 
 Tip: keep images under about 1 MB each (around 2400px on the long side, JPG quality 80) so the site loads fast on phones. On a Mac: `sips -Z 2400 -s formatOptions 80 big.jpg --out images/projects/small.jpg`.
 
-## Project pages: plans, renderings and video
+## Project pages: plans, renderings, photos and video
 
-Every project uses the same page (`project.html?p=<slug>`). The cover fills the screen, and below it are **+ PLANS**, **+ RENDERINGS** and **+ VIDEO**. A section with no files is left out.
+Every project uses the same page (`project.html?p=<slug>`). The cover fills the screen, and below it are **+ PLANS**, **+ RENDERINGS**, **+ CONSTRUCTION**, **+ PROJECT COMPLETION** and **+ VIDEO**. A section with no files is left out.
 
 The files come from the original folders in `images/Portfolio Images_Renderings/<Project Name>/`:
 
 - `Plans/`: PDFs (every page becomes one image) or images
 - `Renderings/`: images, or PDFs (every page becomes one image), subfolders included
-- any `.mp4` or `.mov` anywhere in the project folder: video
+- `Construction/` and `Project Completion/`: photos (phone photos are turned upright, and their location and camera data are dropped)
+- any `.mp4` or `.mov` anywhere in the project folder: video (a `.mov` from a phone is re-encoded as an H.264 `.mp4` with its metadata removed)
 
 The folder name must match the project's slug: "Hideaway Residence" becomes `hideaway-residence`. After adding or changing files, run this on a Mac, in the repo folder:
 

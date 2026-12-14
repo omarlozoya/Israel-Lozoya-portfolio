@@ -7,6 +7,7 @@
 // It reads   images/Portfolio Images_Renderings/<Project Name>/
 //                Plans/        PDFs (every page becomes one image) or images
 //                Renderings/   images, or PDFs (every page becomes one image)
+//                Construction/, Project Completion/   photos, the same way
 //                any .mp4 / .mov anywhere in the project folder -> VIDEO
 //            Plans/<Group>/, Renderings/<Group>/  the same, split into groups
 //                (two buildings in one project); name each group in js/projects.js
@@ -43,6 +44,9 @@ let skipNames: Set<String> = [
 //   keepLeft:  keep only this fraction of the width, from the left
 //              (cuts off a sheet's title block on the right edge)
 //   trimTop:   cut off this fraction of the height, from the top (extra sky)
+//   crop:      keep only [x, y, width, height] of each page or image, as fractions
+//              measured from its top-left corner (done first; covers then
+//              measure from the cropped image)
 //   cover:     white boxes painted over private text (a lot number, say),
 //              each [x, y, width, height] as fractions of the finished
 //              image, measured from its top-left corner; a 5th number
@@ -51,10 +55,11 @@ let skipNames: Set<String> = [
 //              ahead of the rest of its section (default 0)
 //   pages:     only these pages of a PDF (1 = first page); default all
 //   start/end: trim a video, in seconds
+//   mute:      drop a video's sound
 struct Adjust {
-  var skip = false; var keepLeft = 1.0; var trimTop = 0.0; var cover: [[Double]] = []; var order = 0
+  var skip = false; var keepLeft = 1.0; var trimTop = 0.0; var crop: [Double]? = nil; var cover: [[Double]] = []; var order = 0
   var pages: [Int]? = nil
-  var start: Double? = nil; var end: Double? = nil
+  var start: Double? = nil; var end: Double? = nil; var mute = false
 }
 let adjustments: [String: Adjust] = [
   // Hideaway: last sheet left out; aerial view shows the neighborhood.
@@ -117,6 +122,18 @@ let adjustments: [String: Adjust] = [
   // Wingspan: two very wide panoramas; trim the empty top half of the sky.
   "Overall 1.jpg": Adjust(trimTop: 0.5),
   "Overall 2.jpg": Adjust(trimTop: 0.5),
+  // Arcadia 32: site plan cut down to the drawing (the rest of the sheet has the
+  // address, parcel numbers, zoning cases and vicinity map); slivers of the city's
+  // plan-review stamp trimmed off the sheet edges.
+  "01-site plan.pdf": Adjust(crop: [0, 0.414, 0.645, 0.586],
+                             cover: [[0.08, 0, 0.09, 0.03], [0.43, 0, 0.07, 0.03],   // neighbours' APNs
+                                     [0.015, 0.243, 0.07, 0.034], [0.015, 0.476, 0.07, 0.034],
+                                     [0.015, 0.708, 0.075, 0.05], [0.415, 0.86, 0.135, 0.034],
+                                     [0.958, 0.355, 0.036, 0.196],                   // N. 32ND STREET
+                                     [0.918, 0.41, 0.034, 0.08]]),                   // P-1255-1, civil plans
+  "02-unit plans.pdf": Adjust(crop: [0.01, 0.012, 0.99, 0.988]),
+  "07-wall sections.pdf": Adjust(crop: [0, 0.012, 1, 0.976]),
+  "IMG_1886.MOV": Adjust(mute: true),   // Arcadia 32 walk-by: background sound
 ]
 func adjust(_ path: String) -> Adjust { adjustments[(path as NSString).lastPathComponent] ?? Adjust() }
 
@@ -155,8 +172,11 @@ func ext(_ path: String) -> String { (path as NSString).pathExtension.lowercased
 func writeJPEG(_ original: CGImage, to path: String, adjust a: Adjust = Adjust(), page: Int = 1) {
   let keepLeft = a.keepLeft
   var image = original
-  if keepLeft < 1.0, let cut = original.cropping(to: CGRect(x: 0, y: 0,
-      width: Int(Double(original.width) * keepLeft), height: original.height)) { image = cut }
+  if let c = a.crop, c.count == 4, let cut = original.cropping(to: CGRect(
+      x: Int(c[0] * Double(original.width)), y: Int(c[1] * Double(original.height)),
+      width: Int(c[2] * Double(original.width)), height: Int(c[3] * Double(original.height)))) { image = cut }
+  if keepLeft < 1.0, let cut = image.cropping(to: CGRect(x: 0, y: 0,
+      width: Int(Double(image.width) * keepLeft), height: image.height)) { image = cut }
   if a.trimTop > 0 {
     let top = Int(Double(image.height) * a.trimTop)   // CGImage crops measure y from the top
     if let cut = image.cropping(to: CGRect(x: 0, y: top, width: image.width, height: image.height - top)) { image = cut }
@@ -230,6 +250,33 @@ func convert(_ src: String, into dir: String, startingAt n: inout Int, web: Stri
   return made
 }
 
+/// Re-encodes a video as an H.264 .mp4 (1080p at most) with no metadata.
+func exportWithoutMetadata(_ src: String, to out: String, start: Double?, end: Double?, mute: Bool = false) {
+  let source = AVURLAsset(url: URL(fileURLWithPath: src))
+  // Only the picture and the sound: phones add metadata tracks (face detection, say).
+  let asset = AVMutableComposition()
+  let whole = CMTimeRange(start: .zero, duration: source.duration)
+  for track in source.tracks where track.mediaType == .video || (track.mediaType == .audio && !mute) {
+    guard let t = asset.addMutableTrack(withMediaType: track.mediaType, preferredTrackID: kCMPersistentTrackID_Invalid) else { continue }
+    try? t.insertTimeRange(whole, of: track, at: .zero)
+    t.preferredTransform = track.preferredTransform
+  }
+  guard let session = AVAssetExportSession(asset: asset, presetName: AVAssetExportPreset1920x1080) else { return }
+  session.outputURL = URL(fileURLWithPath: out)
+  session.outputFileType = .mp4
+  session.metadata = []
+  session.metadataItemFilter = .forSharing()
+  session.shouldOptimizeForNetworkUse = true
+  if start != nil || end != nil {
+    let s = CMTime(seconds: start ?? 0, preferredTimescale: 600)
+    session.timeRange = CMTimeRange(start: s, end: end.map { CMTime(seconds: $0, preferredTimescale: 600) } ?? .positiveInfinity)
+  }
+  let done = DispatchSemaphore(value: 0)
+  session.exportAsynchronously { done.signal() }
+  done.wait()
+  if session.status != .completed { print("  ! export failed: \(session.error?.localizedDescription ?? "?")") }
+}
+
 /// Copies a video, or shrinks it when it is over GitHub's size limit. Also saves a poster frame.
 func convertVideo(_ src: String, into dir: String, index: Int, web: String) -> [String: String]? {
   let name = String(format: "%03d", index)
@@ -242,6 +289,12 @@ func convertVideo(_ src: String, into dir: String, index: Int, web: String) -> [
   if let end = a.end { trim += ["--duration", String(end - (a.start ?? 0))] }
   if fm.fileExists(atPath: out) && !redoVideos {
     print("  video: keeping existing \(name).mp4 (add --video to convert it again)")
+  } else if ext(src) != "mp4" {
+    // Phone videos (.mov): HEVC, which not every browser plays, and they carry the
+    // phone model, time and sometimes the place. Re-encode to H.264 without metadata.
+    print("  converting video to H.264...")
+    try? fm.removeItem(atPath: out)
+    exportWithoutMetadata(src, to: out, start: a.start, end: a.end, mute: a.mute)
   } else if size <= maxVideoBytes && trim.isEmpty {
     try? fm.removeItem(atPath: out)
     try? fm.copyItem(atPath: src, toPath: out)
@@ -308,8 +361,10 @@ for folder in projects {
   // groups (Miralina: Katsuya and Residences), each with its own plans and
   // renderings. Files straight inside Plans/ or Renderings/ are not grouped.
   var groups: [String: [String: Any]] = [:]
-  for section in ["plans", "renderings"] {
-    let sectionDir = (projectDir as NSString).appendingPathComponent(section == "plans" ? "Plans" : "Renderings")
+  let sectionFolders = ["plans": "Plans", "renderings": "Renderings",
+                        "construction": "Construction", "completion": "Project Completion"]
+  for section in ["plans", "renderings", "construction", "completion"] {
+    let sectionDir = (projectDir as NSString).appendingPathComponent(sectionFolders[section]!)
     var byGroup: [String: [String]] = [:]
     for f in all where f.hasPrefix(sectionDir + "/") && (ext(f) == "pdf" || imageExts.contains(ext(f))) {
       let parts = String(f.dropFirst(sectionDir.count + 1)).split(separator: "/")

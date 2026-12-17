@@ -19,6 +19,7 @@
 
 import AppKit
 import AVFoundation
+import CoreImage
 import Foundation
 import ImageIO
 import PDFKit
@@ -56,10 +57,12 @@ let skipNames: Set<String> = [
 //   pages:     only these pages of a PDF (1 = first page); default all
 //   start/end: trim a video, in seconds
 //   mute:      drop a video's sound
+//   blur:      boxes blurred beyond recognition (faces), measured like cover
 struct Adjust {
   var skip = false; var keepLeft = 1.0; var trimTop = 0.0; var crop: [Double]? = nil; var cover: [[Double]] = []; var order = 0
   var pages: [Int]? = nil
   var start: Double? = nil; var end: Double? = nil; var mute = false
+  var blur: [[Double]] = []
 }
 let adjustments: [String: Adjust] = [
   // Hideaway: last sheet left out; aerial view shows the neighborhood.
@@ -143,6 +146,8 @@ let adjustments: [String: Adjust] = [
     [0.328, 0.876, 0.071, 0.019, 1],
     [0.529, 0.329, 0.035, 0.0085, 1], [0.5415, 0.371, 0.029, 0.0095, 1], // setback table
     [0.6855, 0.355, 0.044, 0.0085, 1], [0.695, 0.397, 0.030, 0.0095, 1]]),
+  // Miralina construction photo 13: two people's faces.
+  "IMG_6952.jpeg": Adjust(blur: [[0.448, 0.46, 0.05, 0.045], [0.576, 0.445, 0.05, 0.048]]),
   // 2420: address, parcel number, applicant, vicinity map and street name on the site plan.
   "2420 Plans.pdf": Adjust(cover: [[0.849, 0.086, 0.11, 0.036, 1], [0.849, 0.1415, 0.065, 0.0125, 1],
                                    [0.849, 0.348, 0.09, 0.03, 1], [0.849, 0.403, 0.09, 0.02, 1],
@@ -207,6 +212,15 @@ func writeJPEG(_ original: CGImage, to path: String, adjust a: Adjust = Adjust()
   for r in a.cover where r.count == 4 || (r.count == 5 && Int(r[4]) == page) {  // CG measures y from the bottom
     ctx.fill(CGRect(x: r[0] * Double(tw), y: (1 - r[1] - r[3]) * Double(th),
                     width: r[2] * Double(tw), height: r[3] * Double(th)))
+  }
+  if !a.blur.isEmpty, let drawn = ctx.makeImage() {
+    let ci = CIImage(cgImage: drawn), cictx = CIContext()
+    for r in a.blur where r.count == 4 || (r.count == 5 && Int(r[4]) == page) {
+      let rect = CGRect(x: r[0] * Double(tw), y: (1 - r[1] - r[3]) * Double(th),
+                        width: r[2] * Double(tw), height: r[3] * Double(th)).integral
+      let soft = ci.clampedToExtent().applyingGaussianBlur(sigma: max(rect.width, rect.height) / 6).cropped(to: rect)
+      if let patch = cictx.createCGImage(soft, from: rect) { ctx.draw(patch, in: rect) }
+    }
   }
   guard let flat = ctx.makeImage(),
         let dest = CGImageDestinationCreateWithURL(URL(fileURLWithPath: path) as CFURL,

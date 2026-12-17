@@ -80,7 +80,6 @@
     { key: "video", label: "Video" }
   ];
   var sections = el("div", "media-sections");
-  addSections(sections, media, "", "");
 
   // A project that is two projects in one: each group gets a title and its own sections.
   var groupMedia = {};
@@ -93,6 +92,8 @@
     addSections(block, gm, g.key + "-", g.title + " ");
     if (block.children.length > 1) sections.appendChild(block);
   });
+  // Sections for the whole project (all of it, or after the groups: Miralina's construction).
+  addSections(sections, media, "", "");
   if (sections.children.length) main.appendChild(sections);
 
   function addSections(parent, source, idPrefix, namePrefix) {

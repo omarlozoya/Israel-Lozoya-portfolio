@@ -374,7 +374,8 @@ a.contact-item:focus-visible { color: var(--black); text-decoration: underline; 
 }
 
 .media-group + .media-group,
-.media-sections > .media-section + .media-group { margin-top: clamp(24px, 4vh, 40px); }
+.media-sections > .media-section + .media-group,
+.media-sections > .media-group + .media-section { margin-top: clamp(24px, 4vh, 40px); }
 
 .media-group-title {
   margin: 0 0 4px;

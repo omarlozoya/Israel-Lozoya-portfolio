@@ -118,6 +118,23 @@ window.PROJECT_MEDIA = {
     ]
   },
   "miralina-resort" : {
+    "construction" : [
+      "images/projects/miralina-resort/construction/001.jpg",
+      "images/projects/miralina-resort/construction/002.jpg",
+      "images/projects/miralina-resort/construction/003.jpg",
+      "images/projects/miralina-resort/construction/004.jpg",
+      "images/projects/miralina-resort/construction/005.jpg",
+      "images/projects/miralina-resort/construction/006.jpg",
+      "images/projects/miralina-resort/construction/007.jpg",
+      "images/projects/miralina-resort/construction/008.jpg",
+      "images/projects/miralina-resort/construction/009.jpg",
+      "images/projects/miralina-resort/construction/010.jpg",
+      "images/projects/miralina-resort/construction/011.jpg",
+      "images/projects/miralina-resort/construction/012.jpg",
+      "images/projects/miralina-resort/construction/013.jpg",
+      "images/projects/miralina-resort/construction/014.jpg",
+      "images/projects/miralina-resort/construction/015.jpg"
+    ],
     "groups" : [
       {
         "key" : "katsuya",

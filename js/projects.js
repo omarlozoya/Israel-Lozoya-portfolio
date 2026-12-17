@@ -86,7 +86,10 @@ window.PROJECTS = [
     tier: 2,
     location: "Tempe, AZ",
     type: "Multifamily",
-    ready: false,
+    ready: true,
+    team: "Israel J. Lozoya and Moderna Architects member",
+    credits: "Israel J. Lozoya",
+    footnote: "*All professional work displayed on this project was produced during my past employment at Moderna Architects. Copyrights and ownership of all architectural designs, renderings and or videos remain with Moderna Architects and their clients.",
     cover: "images/projects/apache-apartments.jpg"
   },
   {

@@ -1,6 +1,36 @@
 // Made by tools/build-media.swift: do not edit by hand.
 // The plans, renderings and videos shown on each project page.
 window.PROJECT_MEDIA = {
+  "apache-apartments" : {
+    "plans" : [
+      "images/projects/apache-apartments/plans/001.jpg",
+      "images/projects/apache-apartments/plans/002.jpg",
+      "images/projects/apache-apartments/plans/003.jpg",
+      "images/projects/apache-apartments/plans/004.jpg",
+      "images/projects/apache-apartments/plans/005.jpg",
+      "images/projects/apache-apartments/plans/006.jpg",
+      "images/projects/apache-apartments/plans/007.jpg",
+      "images/projects/apache-apartments/plans/008.jpg",
+      "images/projects/apache-apartments/plans/009.jpg",
+      "images/projects/apache-apartments/plans/010.jpg",
+      "images/projects/apache-apartments/plans/011.jpg",
+      "images/projects/apache-apartments/plans/012.jpg",
+      "images/projects/apache-apartments/plans/013.jpg",
+      "images/projects/apache-apartments/plans/014.jpg",
+      "images/projects/apache-apartments/plans/015.jpg",
+      "images/projects/apache-apartments/plans/016.jpg",
+      "images/projects/apache-apartments/plans/017.jpg",
+      "images/projects/apache-apartments/plans/018.jpg",
+      "images/projects/apache-apartments/plans/019.jpg"
+    ],
+    "renderings" : [
+      "images/projects/apache-apartments/renderings/001.jpg",
+      "images/projects/apache-apartments/renderings/002.jpg",
+      "images/projects/apache-apartments/renderings/003.jpg",
+      "images/projects/apache-apartments/renderings/004.jpg",
+      "images/projects/apache-apartments/renderings/005.jpg"
+    ]
+  },
   "arcadia-32" : {
     "completion" : [
       "images/projects/arcadia-32/completion/001.jpg",

@@ -134,6 +134,15 @@ let adjustments: [String: Adjust] = [
   "02-unit plans.pdf": Adjust(crop: [0.01, 0.012, 0.99, 0.988]),
   "07-wall sections.pdf": Adjust(crop: [0, 0.012, 1, 0.976]),
   "IMG_1886.MOV": Adjust(mute: true),   // Arcadia 32 walk-by: background sound
+  // Apache: neighbours' APNs and owners, address, applicant, vicinity map and street names on the site plan.
+  "Apache Apartment Plans.pdf": Adjust(cover: [
+    [0.196, 0.268, 0.026, 0.074, 1], [0.193, 0.585, 0.029, 0.064, 1],   // APN / OWNER
+    [0.508, 0.100, 0.068, 0.036, 1], [0.663, 0.048, 0.100, 0.026, 1],   // address, applicant
+    [0.826, 0.826, 0.168, 0.168, 1],                                     // vicinity map
+    [0.301, 0.126, 0.058, 0.0195, 1], [0.457, 0.484, 0.017, 0.076, 1],  // street labels
+    [0.328, 0.876, 0.071, 0.019, 1],
+    [0.529, 0.329, 0.035, 0.0085, 1], [0.5415, 0.371, 0.029, 0.0095, 1], // setback table
+    [0.6855, 0.355, 0.044, 0.0085, 1], [0.695, 0.397, 0.030, 0.0095, 1]]),
   // 2420: address, parcel number, applicant, vicinity map and street name on the site plan.
   "2420 Plans.pdf": Adjust(cover: [[0.849, 0.086, 0.11, 0.036, 1], [0.849, 0.1415, 0.065, 0.0125, 1],
                                    [0.849, 0.348, 0.09, 0.03, 1], [0.849, 0.403, 0.09, 0.02, 1],

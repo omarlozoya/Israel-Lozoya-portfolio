@@ -134,6 +134,10 @@ let adjustments: [String: Adjust] = [
   "02-unit plans.pdf": Adjust(crop: [0.01, 0.012, 0.99, 0.988]),
   "07-wall sections.pdf": Adjust(crop: [0, 0.012, 1, 0.976]),
   "IMG_1886.MOV": Adjust(mute: true),   // Arcadia 32 walk-by: background sound
+  // 2420: address, parcel number, applicant, vicinity map and street name on the site plan.
+  "2420 Plans.pdf": Adjust(cover: [[0.849, 0.086, 0.11, 0.036, 1], [0.849, 0.1415, 0.065, 0.0125, 1],
+                                   [0.849, 0.348, 0.09, 0.03, 1], [0.849, 0.403, 0.09, 0.02, 1],
+                                   [0.848, 0.543, 0.148, 0.165, 1], [0.833, 0.388, 0.019, 0.092, 1]]),
 ]
 func adjust(_ path: String) -> Adjust { adjustments[(path as NSString).lastPathComponent] ?? Adjust() }
 
@@ -336,12 +340,15 @@ if let text = try? String(contentsOfFile: manifestPath, encoding: .utf8),
 // history, so an existing video is kept unless --video is given.
 let redoVideos = CommandLine.arguments.contains("--video")
 let only = Set(CommandLine.arguments.dropFirst().filter { !$0.hasPrefix("--") })
+// Original folders whose name is not the project's title.
+let folderSlugs = ["2420": "twenty-four-twenty-apartments"]
+
 let projects = ((try? fm.contentsOfDirectory(atPath: sourceRoot)) ?? [])
   .filter { !$0.hasPrefix(".") }
   .sorted()
 
 for folder in projects {
-  let slug = slugify(folder)
+  let slug = folderSlugs[folder] ?? slugify(folder)
   if !only.isEmpty && !only.contains(slug) { continue }
   let projectDir = (sourceRoot as NSString).appendingPathComponent(folder)
   var isDir: ObjCBool = false

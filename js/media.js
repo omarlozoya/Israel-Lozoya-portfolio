@@ -193,6 +193,36 @@ window.PROJECT_MEDIA = {
       "images/projects/sunlit-crest-residence/renderings/010.jpg"
     ]
   },
+  "twenty-four-twenty-apartments" : {
+    "plans" : [
+      "images/projects/twenty-four-twenty-apartments/plans/001.jpg",
+      "images/projects/twenty-four-twenty-apartments/plans/002.jpg",
+      "images/projects/twenty-four-twenty-apartments/plans/003.jpg",
+      "images/projects/twenty-four-twenty-apartments/plans/004.jpg",
+      "images/projects/twenty-four-twenty-apartments/plans/005.jpg",
+      "images/projects/twenty-four-twenty-apartments/plans/006.jpg",
+      "images/projects/twenty-four-twenty-apartments/plans/007.jpg",
+      "images/projects/twenty-four-twenty-apartments/plans/008.jpg",
+      "images/projects/twenty-four-twenty-apartments/plans/009.jpg",
+      "images/projects/twenty-four-twenty-apartments/plans/010.jpg",
+      "images/projects/twenty-four-twenty-apartments/plans/011.jpg",
+      "images/projects/twenty-four-twenty-apartments/plans/012.jpg",
+      "images/projects/twenty-four-twenty-apartments/plans/013.jpg",
+      "images/projects/twenty-four-twenty-apartments/plans/014.jpg",
+      "images/projects/twenty-four-twenty-apartments/plans/015.jpg",
+      "images/projects/twenty-four-twenty-apartments/plans/016.jpg",
+      "images/projects/twenty-four-twenty-apartments/plans/017.jpg",
+      "images/projects/twenty-four-twenty-apartments/plans/018.jpg",
+      "images/projects/twenty-four-twenty-apartments/plans/019.jpg",
+      "images/projects/twenty-four-twenty-apartments/plans/020.jpg",
+      "images/projects/twenty-four-twenty-apartments/plans/021.jpg"
+    ],
+    "renderings" : [
+      "images/projects/twenty-four-twenty-apartments/renderings/001.jpg",
+      "images/projects/twenty-four-twenty-apartments/renderings/002.jpg",
+      "images/projects/twenty-four-twenty-apartments/renderings/003.jpg"
+    ]
+  },
   "wingspan" : {
     "plans" : [
       "images/projects/wingspan/plans/001.jpg"
